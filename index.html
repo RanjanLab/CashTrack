@@ -732,14 +732,29 @@
       `).join("");
     }
 
-    function getAccountBalanceMeta(accId, netVal) {
+    function calcAccountTotals(accId) {
+      const target = normalizeAccountId(accId);
+      let pos = 0, neg = 0;
+      allEntries.forEach(item => {
+        if (normalizeAccountId(item.accountId) === target) {
+          const amt = Number(item.amount) || 0;
+          if (isPositiveType(item.type)) pos += amt;
+          else neg += amt;
+        }
+      });
+      return { pos, neg, net: pos - neg };
+    }
+
+    function getAccountBalanceMeta(accId, netVal, posVal = null, negVal = null) {
       const isMain = normalizeAccountId(accId) === "MAIN";
       const val = Number(netVal) || 0;
       if (isMain) {
+        const totals = (posVal === null || negVal === null) ? calcAccountTotals("MAIN") : { pos: Number(posVal) || 0, neg: Number(negVal) || 0 };
+        const showMinusZeroEarning = totals.pos === 0 && totals.neg > 0;
         return {
           label: "Net Balance",
-          text: formatRupee(Math.abs(val)),
-          cls: val >= 0 ? "pos" : "neg"
+          text: showMinusZeroEarning ? `-${formatRupee(totals.neg)}` : formatRupee(Math.abs(val)),
+          cls: showMinusZeroEarning ? "neg" : (val >= 0 ? "pos" : "neg")
         };
       }
       if (val > 0) {
@@ -885,8 +900,8 @@
     function renderDashboardHome() {
       const listEl = document.getElementById("dashboardAccountsList");
       if (!listEl) return;
-      const mainBal = calcLocalBalance("MAIN");
-      const mainMeta = getAccountBalanceMeta("MAIN", mainBal);
+      const mainTotals = calcAccountTotals("MAIN");
+      const mainMeta = getAccountBalanceMeta("MAIN", mainTotals.net, mainTotals.pos, mainTotals.neg);
       let html = `
         <div class="dash-acc-card" onclick="openAccountDashboard('MAIN', 'My Earning & Expense')">
           <div class="dash-acc-left">
@@ -901,8 +916,8 @@
       `;
 
       accounts.forEach(acc => {
-        const bal = calcLocalBalance(acc.id);
-        const meta = getAccountBalanceMeta(acc.id, bal);
+        const totals = calcAccountTotals(acc.id);
+        const meta = getAccountBalanceMeta(acc.id, totals.net, totals.pos, totals.neg);
         const safeName = String(acc.name || "").replace(/'/g, "\\'");
         html += `
           <div class="dash-acc-card" onclick="openAccountDashboard('${acc.id}', '${safeName}')">
@@ -1109,11 +1124,11 @@
       let pos = 0, neg = 0;
       filtered.forEach(item => { if (isPositiveType(item.type)) pos += Number(item.amount) || 0; else neg += Number(item.amount) || 0; });
       const net = pos - neg;
-      const meta = getAccountBalanceMeta(targetAcc, net);
+      const meta = getAccountBalanceMeta(targetAcc, net, pos, neg);
       document.getElementById("netLabel").textContent = meta.label;
       const balEl = document.getElementById("totalBalance");
       balEl.textContent = meta.text;
-      balEl.className = `bal-amount ${targetAcc === "MAIN" ? "" : meta.cls}`;
+      balEl.className = `bal-amount ${targetAcc === "MAIN" ? (pos === 0 && neg > 0 ? "neg" : "") : meta.cls}`;
       document.getElementById("totalEarning").textContent = formatRupee(pos);
       document.getElementById("totalExpense").textContent = formatRupee(neg);
       document.getElementById("entryCount").textContent = `${filtered.length} items`;
