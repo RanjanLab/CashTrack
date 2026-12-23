@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CashTrack" />
+  <title>CashTrack — Daily Earning & Expense</title>
+  <style>
+    :root { --action-blue: #1d4ed8; --action-blue-dark: #1e40af; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #334155; --border: #cbd5e1; --green: #15803d; --green-bg: #dcfce7; --red: #b91c1c; --red-bg: #fee2e2; --shadow: 0 4px 14px rgba(15, 23, 42, 0.06); --vh-height: 100dvh; --vv-top: 0px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    input, textarea, select { user-select: text; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: var(--vh-height); }
+    .logo-mark { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; background: #ffffff; border: 1.5px solid var(--border); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06); flex-shrink: 0; }
+    .logo-sm { width: 28px; height: 28px; border-radius: 8px; }
+    .logo-md { width: 38px; height: 38px; border-radius: 11px; }
+    .logo-lg { width: 46px; height: 46px; border-radius: 13px; }
+    #authScreen { position: fixed; left: 0; right: 0; top: var(--vv-top); height: var(--vh-height); display: flex; flex-direction: column; background: #ffffff; z-index: 90; overflow: hidden; }
+    .auth-top { background: #ffffff; color: var(--text); padding: 13px 16px 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .auth-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .auth-brand-left { display: flex; align-items: center; gap: 8px; }
+    .auth-brand { font-size: 13px; font-weight: 900; letter-spacing: 0.3px; color: var(--text); }
+    .download-btn { background: #ffffff; border: 1px solid var(--border); color: var(--text); padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .download-btn.installed { background: var(--green-bg); border-color: #86efac; color: var(--green); }
+    .auth-heading { font-size: 20px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.15; color: var(--text); }
+    .auth-sub { font-size: 12px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+    .auth-body { flex: 1 1 auto; min-height: 0; padding: 14px 16px 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; justify-content: flex-start; }
+    .auth-step { display: none; }
+    .auth-step.active { display: block; }
+    .auth-meta { display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; color: var(--text); border: 1px solid var(--border); padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+    .verify-box { display: none; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #f8fafc; border: 1px solid var(--border); color: var(--text); font-size: 13px; font-weight: 800; }
+    .verify-box.show { display: flex; }
+    .spinner { width: 18px; height: 18px; border: 3px solid var(--border); border-top-color: var(--action-blue); border-radius: 50%; animation: spin 0.75s linear infinite; flex-shrink: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pin-row-wrap { display: flex; align-items: center; gap: 8px; }
+    .pin-boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; flex: 1; }
+    .pin-box { width: 100%; height: 48px; text-align: center; font-size: 20px; font-weight: 900; color: var(--text); background: #fff; border: 1.5px solid var(--border); border-radius: 10px; outline: none; scroll-margin-bottom: 80px; }
+    .pin-box:focus { border-color: var(--action-blue); background: #f8fafc; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14); }
+    .eye-btn { width: 44px; height: 48px; flex-shrink: 0; border: 1.5px solid var(--border); border-radius: 10px; background: #ffffff; color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .eye-btn.active { border-color: var(--action-blue); background: #eff6ff; color: var(--action-blue); }
+    .pin-helper-row { display: flex; justify-content: flex-end; margin-top: 7px; }
+    .auth-footer { padding: 8px 16px 8px; background: #ffffff; border-top: 1px solid var(--border); flex-shrink: 0; transition: padding-bottom 0.24s ease; }
+    .auth-btn { width: 100%; padding: 12px; background: var(--action-blue); color: #fff; border: none; border-radius: 11px; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .auth-btn.register { background: var(--green); }
+    .auth-btn:disabled { opacity: 0.65; }
+    .link-btn { background: none; border: none; color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px; }
+    .link-btn.wa { color: var(--green); }
+
+    /* SINGLE PROFESSIONAL BOTTOM-UP INSTALL BANNER (Login + Dashboard) */
+    .bottom-install-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 155; background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border-top: 1px solid #bfdbfe; box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.14); padding: 11px 14px calc(11px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 10px; transform: translateY(105%); opacity: 0; pointer-events: none; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease; }
+    .bottom-install-banner.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    #authScreen.banner-active .auth-footer { padding-bottom: 76px; }
+    #appScreen.banner-active { padding-bottom: 84px; }
+    #appScreen.in-detail.banner-active { padding-bottom: 152px; }
+    #appScreen.banner-active .bottom-bar.show { bottom: 64px; }
+    .banner-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .banner-tag { font-size: 10px; font-weight: 800; color: var(--action-blue); background: #dbeafe; padding: 1px 7px; border-radius: 99px; display: inline-block; margin-bottom: 2px; }
+    .banner-title { font-size: 13px; font-weight: 900; color: var(--text); line-height: 1.15; }
+    .banner-sub { font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .banner-install-btn { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25); }
+    .banner-close-btn { background: #ffffff; border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 50%; font-size: 14px; font-weight: 800; cursor: pointer; }
+
+    /* BOTTOM-UP INSTALL POP-UP SHEET */
+    .install-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.42); z-index: 165; display: none; align-items: flex-end; justify-content: center; opacity: 0; transition: opacity 0.22s ease; }
+    .install-backdrop.show { display: flex; opacity: 1; }
+    .install-sheet { width: 100%; max-width: 520px; background: #ffffff; border-top-left-radius: 20px; border-top-right-radius: 20px; padding: 14px 16px calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); box-shadow: 0 -12px 32px rgba(15, 23, 42, 0.2); transform: translateY(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .install-backdrop.show .install-sheet { transform: translateY(0); }
+    .install-handle { width: 38px; height: 4px; border-radius: 99px; background: #cbd5e1; margin: 0 auto 10px; }
+    .install-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .install-app-info { display: flex; align-items: center; gap: 10px; }
+    .install-title { font-size: 16px; font-weight: 900; color: var(--text); }
+    .install-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .install-note { font-size: 12px; color: var(--muted); background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; line-height: 1.45; }
+    .install-actions { display: flex; gap: 8px; }
+    .install-confirm-btn { flex: 1; padding: 12px; border: none; border-radius: 11px; background: var(--action-blue); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .install-confirm-btn:disabled { opacity: 0.65; }
+
+    #appScreen { display: none; padding-bottom: 24px; }
+    #appScreen.in-detail { padding-bottom: 92px; }
+    .header { position: sticky; top: 0; z-index: 50; background: #ffffff; color: var(--text); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+    .header-brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { font-size: 19px; font-weight: 900; letter-spacing: 0.2px; color: var(--text); line-height: 1.1; }
+    .brand-sub { font-size: 11px; font-weight: 600; color: var(--muted); display: block; }
+    .header-actions { display: flex; gap: 6px; }
+    .h-btn { background: #ffffff; border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .h-btn.blue { background: var(--action-blue); color: #fff; border-color: var(--action-blue); }
+    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
+
+    /* SHIMMER SKELETON */
+    .shimmer {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: shimmerAnim 1.3s ease-in-out infinite;
+      border-radius: 8px;
+    }
+    @keyframes shimmerAnim {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .skel-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .skel-left { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .skel-right { width: 96px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .skel-line { height: 14px; }
+    .skel-line.lg { height: 22px; }
+    .skel-line.sm { height: 10px; }
+    .skel-entry { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; display: flex; justify-content: space-between; align-items: flex-start; border-left: 5px solid #cbd5e1; }
+
+    .dash-head { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 12px; }
+    .dash-title { font-size: 16px; font-weight: 900; color: var(--text); }
+    .dash-acc-grid { display: flex; flex-direction: column; gap: 10px; }
+    .dash-acc-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: border-color 0.15s; }
+    .dash-acc-card:active { border-color: var(--action-blue); background: #f8fafc; }
+    .dash-acc-left { min-width: 0; flex: 1; }
+    .dash-acc-name { font-size: 16px; font-weight: 900; color: var(--text); }
+    .dash-acc-sub { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 3px; }
+    .dash-acc-right { text-align: right; flex-shrink: 0; }
+    .dash-acc-bal-label { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .dash-acc-bal { font-size: 22px; font-weight: 900; margin-top: 2px; color: var(--text); }
+    .dash-acc-bal.pos { color: var(--green); }
+    .dash-acc-bal.neg { color: var(--red); }
+
+    .detail-head-left { display: flex; align-items: center; justify-content: flex-start; margin: 2px 2px 12px; }
+    .detail-acc-title { font-size: 18px; font-weight: 900; color: var(--text); text-align: left; }
+
+    .balance-card { background: var(--card); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: center; justify-items: center; }
+    .bal-grid-top { grid-column: 1 / -1; width: 100%; display: grid; grid-template-columns: 1fr; justify-items: center; gap: 4px; }
+    .bal-center { width: 100%; display: grid; justify-items: center; text-align: center; padding: 4px 0 2px; }
+    .bal-label { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .bal-amount { font-size: 36px; font-weight: 900; color: var(--text); margin-top: 2px; letter-spacing: -0.5px; line-height: 1.1; }
+    .bal-amount.pos { color: var(--green); }
+    .bal-amount.neg { color: var(--red); }
+    .stat-box { width: 100%; padding: 12px; border-radius: 12px; text-align: center; display: grid; justify-items: center; }
+    .stat-earn { background: var(--green-bg); color: var(--green); }
+    .stat-exp { background: var(--red-bg); color: var(--red); }
+    .stat-title { font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    .stat-val { font-size: 21px; font-weight: 900; margin-top: 3px; }
+    .filter-card { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 14px; border: 1px solid var(--border); }
+    .filter-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .filter-title { font-size: 14px; font-weight: 800; color: var(--text); }
+    .quick-btns { display: flex; gap: 6px; }
+    .q-btn { background: #ffffff; color: var(--text); border: 1px solid var(--border); padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .q-btn.active { background: var(--action-blue); color: #fff; border-color: var(--action-blue); }
+    .date-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .date-group label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .date-group input { width: 100%; padding: 9px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; font-weight: 700; color: var(--text); background: #f8fafc; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 6px 2px 10px; }
+    .section-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .count-badge { font-size: 12px; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); padding: 3px 9px; border-radius: 99px; }
+    .entry-list { display: flex; flex-direction: column; gap: 10px; }
+    .entry-card { background: var(--card); border-radius: 12px; padding: 13px 14px; display: flex; justify-content: space-between; align-items: flex-start; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); border-left: 5px solid var(--text); }
+    .entry-card.earning { border-left-color: var(--green); }
+    .entry-card.expense { border-left-color: var(--red); }
+    .entry-left { flex: 1; padding-right: 10px; }
+    .entry-cat { font-size: 16px; font-weight: 800; color: var(--text); }
+    .entry-note { font-size: 13px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+    .entry-date { font-size: 11px; color: var(--muted); margin-top: 5px; font-weight: 700; }
+    .entry-bal { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 800; color: var(--text); background: #f8fafc; border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+    .entry-right { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .entry-amt { font-size: 19px; font-weight: 900; }
+    .entry-amt.earning { color: var(--green); }
+    .entry-amt.expense { color: var(--red); }
+    .del-btn { background: #fee2e2; color: #dc2626; border: none; padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .empty-state { text-align: center; padding: 26px 16px; background: var(--card); border-radius: 14px; color: var(--muted); font-weight: 600; border: 1px dashed var(--border); }
+    .empty-btn { margin-top: 10px; background: var(--action-blue); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #ffffff; border-top: 1px solid var(--border); padding: 12px 16px; box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06); display: none; justify-content: center; gap: 10px; z-index: 40; transition: bottom 0.24s ease; }
+    .bottom-bar.show { display: flex; }
+    .fab-btn { flex: 1; max-width: 280px; border: none; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 800; color: #fff; cursor: pointer; }
+    .fab-earn { background: var(--green); }
+    .fab-exp { background: var(--red); }
+    .modal-overlay { position: fixed; left: 0; right: 0; top: var(--vv-top); height: var(--vh-height); background: rgba(15, 23, 42, 0.38); z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 8px 12px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: #fff; width: 100%; max-width: 460px; border-radius: 14px; padding: 12px 14px; margin-top: 2px; border: 1px solid var(--border); box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; padding-bottom: 7px; border-bottom: 1px solid var(--border); }
+    .modal-title { font-size: 17px; font-weight: 900; color: var(--text); }
+    .modal-title.earning { color: var(--green); }
+    .modal-title.expense { color: var(--red); }
+    .close-btn { background: #f8fafc; border: 1px solid var(--border); width: 28px; height: 28px; border-radius: 50%; font-size: 15px; font-weight: 800; color: var(--text); cursor: pointer; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-group { margin-bottom: 7px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+    .form-control { width: 100%; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 15px; font-weight: 700; color: var(--text); outline: none; background: #fff; scroll-margin-bottom: 60px; }
+    .form-control:focus { border-color: var(--action-blue); background: #f8fafc; }
+    .amt-input { font-size: 19px; font-weight: 900; color: var(--text); }
+    .save-btn { width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--action-blue); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 2px; }
+    .save-btn.earning { background: var(--green); }
+    .save-btn.expense { background: var(--red); }
+    .save-btn:disabled { opacity: 0.65; }
+    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; z-index: 200; display: none; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25); }
+  </style>
+</head>
+<body>
+
+  <div id="authScreen">
+    <div class="auth-top">
+      <div class="auth-brand-row">
+        <div class="auth-brand-left">
+          <div class="logo-mark logo-sm" id="authLogo"></div>
+          <span class="auth-brand">CashTrack</span>
+        </div>
+        <button type="button" class="download-btn" id="downloadBtn" onclick="openInstallPopup()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="downloadBtnText">Download</span>
+        </button>
+      </div>
+      <h1 class="auth-heading" id="authHeading">Mobile Number</h1>
+      <p class="auth-sub" id="authSub">Enter your 10-digit mobile number to continue</p>
+    </div>
+
+    <div class="auth-body">
+      <div class="auth-step active" id="stepMobile">
+        <div class="form-group">
+          <label for="authMobile">Mobile Number</label>
+          <input type="tel" id="authMobile" class="form-control" placeholder="e.g. 9876543210" maxlength="10" inputmode="numeric" autocomplete="tel-national" />
+        </div>
+        <div class="verify-box" id="verifyBox">
+          <div class="spinner"></div>
+          <span>Verifying mobile number...</span>
+        </div>
+      </div>
+
+      <div class="auth-step" id="stepLoginPin">
+        <div class="auth-meta" id="loginUserMeta">User • +91</div>
+        <div class="form-group">
+          <label>6-Digit PIN</label>
+          <div class="pin-row-wrap">
+            <div class="pin-boxes" data-pin-group="login">
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+            </div>
+            <button type="button" class="eye-btn" id="eyeLogin" onclick="togglePinEye('login')" aria-label="Show or hide PIN">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="pin-helper-row">
+            <button type="button" class="link-btn wa" onclick="forgotPin()">Forgot PIN?</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-step" id="stepRegisterName">
+        <div class="auth-meta" id="regNameMeta">Mobile: +91</div>
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" class="form-control" placeholder="Enter your full name" autocomplete="name" />
+        </div>
+      </div>
+
+      <div class="auth-step" id="stepSetPin">
+        <div class="auth-meta" id="setPinMeta">New Account</div>
+        <div class="form-group">
+          <label>Set 6-Digit PIN</label>
+          <div class="pin-row-wrap">
+            <div class="pin-boxes" data-pin-group="set">
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+            </div>
+            <button type="button" class="eye-btn" id="eyeSet" onclick="togglePinEye('set')" aria-label="Show or hide PIN">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-step" id="stepConfirmPin">
+        <div class="auth-meta" id="confirmPinMeta">Confirm PIN</div>
+        <div class="form-group">
+          <label>Confirm 6-Digit PIN</label>
+          <div class="pin-row-wrap">
+            <div class="pin-boxes" data-pin-group="confirm">
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+            </div>
+            <button type="button" class="eye-btn" id="eyeConfirm" onclick="togglePinEye('confirm')" aria-label="Show or hide PIN">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-footer" id="authFooter">
+      <button type="button" class="auth-btn" id="authActionBtn" onclick="handleAuthAction()">Next</button>
+    </div>
+  </div>
+
+  <!-- SINGLE PROFESSIONAL BOTTOM-UP INSTALL BANNER (Login + Dashboard) -->
+  <div class="bottom-install-banner" id="bottomInstallBanner">
+    <div class="banner-left">
+      <div class="logo-mark logo-sm" id="bannerLogo"></div>
+      <div style="min-width:0;">
+        <span class="banner-tag">App Drawer</span>
+        <div class="banner-title">Install CashTrack Notebook</div>
+        <div class="banner-sub">One-tap access & faster offline open</div>
+      </div>
+    </div>
+    <div class="banner-actions">
+      <button type="button" class="banner-install-btn" id="bannerInstallBtn" onclick="openInstallPopup()">Install</button>
+      <button type="button" class="banner-close-btn" onclick="dismissBottomInstallBanner()" aria-label="Close banner">x</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM-UP INSTALL POP-UP WINDOW -->
+  <div class="install-backdrop" id="installBackdrop" onclick="if(event.target === this) closeInstallPopup()">
+    <div class="install-sheet" id="installSheet">
+      <div class="install-handle"></div>
+      <div class="install-head">
+        <div class="install-app-info">
+          <div class="logo-mark logo-lg" id="popupLogo"></div>
+          <div>
+            <div class="install-title">Install CashTrack</div>
+            <div class="install-sub">Add to mobile App Drawer</div>
+          </div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeInstallPopup()" aria-label="Close">x</button>
+      </div>
+      <div class="install-note" id="installNote">Install CashTrack as a standalone app for faster access from your mobile App Drawer.</div>
+      <div class="install-actions"><button type="button" class="install-confirm-btn" id="installConfirmBtn" onclick="triggerAppInstall()">Install App</button></div>
+    </div>
+  </div>
+
+  <div id="appScreen">
+    <header class="header">
+      <div class="header-brand-wrap">
+        <div class="logo-mark logo-md" id="headerLogo"></div>
+        <div><div class="brand">CashTrack</div><span class="brand-sub" id="headerUser">User</span></div>
+      </div>
+      <div class="header-actions">
+        <button class="h-btn" onclick="loadData(true, false)">Sync</button>
+        <button class="h-btn" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <!-- HOME DASHBOARD: Clickable Account Cards -->
+    <main class="container" id="dashboardHomeView">
+      <div class="dash-head">
+        <span class="dash-title">Accounts</span>
+        <button type="button" class="h-btn blue" onclick="openAddAccountModal()">+ Add New Account</button>
+      </div>
+      <div class="dash-acc-grid" id="dashboardAccountsList"></div>
+    </main>
+
+    <!-- ACCOUNT DETAIL DASHBOARD -->
+    <main class="container" id="accountDetailView" style="display:none;">
+      <div class="detail-head-left">
+        <div class="detail-acc-title" id="detailAccountTitle">My Earning & Expense</div>
+      </div>
+
+      <section class="balance-card">
+        <div class="bal-grid-top">
+          <div class="bal-center"><div class="bal-label" id="netLabel">Net Balance</div><div class="bal-amount" id="totalBalance">₹0</div></div>
+        </div>
+        <div class="stat-box stat-earn"><div class="stat-title" id="statEarnTitle">Total Earning</div><div class="stat-val" id="totalEarning">₹0</div></div>
+        <div class="stat-box stat-exp"><div class="stat-title" id="statExpTitle">Total Expense</div><div class="stat-val" id="totalExpense">₹0</div></div>
+      </section>
+
+      <section class="filter-card">
+        <div class="filter-head">
+          <span class="filter-title">Date Range Filter</span>
+          <div class="quick-btns">
+            <button class="q-btn" id="qToday" onclick="setQuickRange('today')">Today</button>
+            <button class="q-btn active" id="qMonth" onclick="setQuickRange('month')">This Month</button>
+            <button class="q-btn" id="qAll" onclick="setQuickRange('all')">All</button>
+          </div>
+        </div>
+        <div class="date-inputs">
+          <div class="date-group"><label for="fromDate">From Date</label><input type="date" id="fromDate" onchange="onManualDateChange()" /></div>
+          <div class="date-group"><label for="toDate">To Date</label><input type="date" id="toDate" onchange="onManualDateChange()" /></div>
+        </div>
+      </section>
+
+      <div class="section-head"><span class="section-title">Entries History</span><span class="count-badge" id="entryCount">0 items</span></div>
+      <div class="entry-list" id="entryList"></div>
+    </main>
+
+    <div class="bottom-bar" id="detailBottomBar">
+      <button class="fab-btn fab-earn" id="fabPosBtn" onclick="openPrimaryEntry()">+ Earning</button>
+      <button class="fab-btn fab-exp" id="fabNegBtn" onclick="openSecondaryEntry()">- Expense</button>
+    </div>
+  </div>
+
+  <!-- ADD NEW ACCOUNT MODAL -->
+  <div class="modal-overlay" id="accountsModal" onclick="if(event.target === this) closeAccountsModal()">
+    <div class="modal-box">
+      <div class="modal-head"><div class="modal-title">Add New Account</div><button class="close-btn" onclick="closeAccountsModal()">x</button></div>
+      <form onsubmit="createAccount(event)">
+        <div class="form-group">
+          <label for="newAccountName">Account Name</label>
+          <input type="text" id="newAccountName" class="form-control" placeholder="e.g. Dudh Wala, Machhali Wala..." maxlength="40" required />
+        </div>
+        <button type="submit" class="save-btn" id="addAccBtn">+ Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="deletePinModal" onclick="if(event.target === this) closeDeletePinModal()">
+    <div class="modal-box">
+      <div class="modal-head"><div class="modal-title expense" id="deletePinTitle">Verify PIN to Delete</div><button class="close-btn" onclick="closeDeletePinModal()">x</button></div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;" id="deletePinTargetText">Enter your 6-digit PIN to delete.</p>
+      <form onsubmit="confirmDeleteWithPin(event)">
+        <div class="form-group">
+          <label>6-Digit PIN</label>
+          <div class="pin-row-wrap">
+            <div class="pin-boxes" data-pin-group="deletePin">
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+            </div>
+            <button type="button" class="eye-btn" id="eyeDeletePin" onclick="togglePinEye('deletePin')" aria-label="Show or hide PIN"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <button type="submit" class="save-btn expense" id="confirmDeletePinBtn">Verify & Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="entryModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-head"><div class="modal-title earning" id="modalTitle">Add Earning</div><button class="close-btn" onclick="closeModal()">x</button></div>
+      <form id="entryForm" onsubmit="saveEntry(event)">
+        <div class="form-grid">
+          <div class="form-group"><label for="entryAmount">Amount (₹)</label><input type="number" id="entryAmount" class="form-control amt-input" placeholder="0" step="any" min="1" required inputmode="decimal" /></div>
+          <div class="form-group"><label for="entryDate">Date</label><input type="date" id="entryDate" class="form-control" required /></div>
+        </div>
+        <div class="form-group"><label for="entryCategory">Category</label><select id="entryCategory" class="form-control" required></select></div>
+        <div class="form-group"><label for="entryNote">Note (Optional)</label><input type="text" id="entryNote" class="form-control" placeholder="Add a short note..." maxlength="100" /></div>
+        <button type="submit" class="save-btn earning" id="saveBtn">Save Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw9aIefFXuZSS4nsENUHGrQ-be4zCWMz09HY9nXSRX9FAwLoleE4D839S15XtxtSPJ3/exec";
+
+    const USER_KEY = "cashtrack_user_v1";
+    const BANNER_DISMISSED_KEY = "cashtrack_banner_dismissed_v1";
+    const CACHE_KEY = "cashtrack_cache_v1";
+    const EARN_CATS = ["Salary", "Business", "Program/Event", "Other Income"];
+    const EXP_CATS = ["Food / Groceries", "Travel / Fuel", "Mobile Recharge", "Bills", "Shopping", "Medical", "Other Expense"];
+    const PAID_CATS = ["Cash Paid", "UPI / Online Paid", "Bank Transfer", "Settlement"];
+    const DUE_CATS = ["Milk / Daily", "Fish", "Chicken", "Shop / Grocery", "Credit / Bill", "Other Due"];
+    const AUTO_REFRESH_MS = 12000;
+
+    let currentUser = null, authStep = "stepMobile", tempMobile = "", tempName = "", tempPin = "", supportWA = "918873903209";
+    let accounts = [], activeAccountId = "MAIN", activeAccountName = "My Earning & Expense", currentAppView = "home";
+    let pendingDeleteMode = "", pendingDeleteTargetId = "";
+    let allEntries = [], currentType = "Expense", isSubmitting = false, isAuthBusy = false, isHandlingPopState = false, backExitArmed = false;
+    let deferredInstallPrompt = null, autoRefreshTimer = null, isSilentSyncing = false, lastDataSignature = "", hasInitialDataLoaded = false, manifestBlobUrl = "", swBlobUrl = "", installPopupTimer = null;
+    const pendingServerSaves = new Map();
+    const pinVisibleState = { login: false, set: false, confirm: false, deletePin: false };
+
+    function postGas(payload) {
+      return fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(res => res.json());
+    }
+    function normalizeAccountId(val) { const s = String(val || "MAIN").trim(); return s || "MAIN"; }
+    function normalizeType(val) { const s = String(val || "").trim().toLowerCase(); if (s === "earning") return "Earning"; if (s === "paid") return "Paid"; if (s === "due") return "Due"; return "Expense"; }
+    function isPositiveType(t) { const nt = normalizeType(t); return nt === "Earning" || nt === "Paid"; }
+    function isoToDDMMYYYY(iso) { if (!iso) return ""; const m = String(iso).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}-${m[2]}-${m[1]}` : String(iso); }
+    function formatNowIST() { const now = new Date(); const parts = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).formatToParts(now); const map = {}; parts.forEach(p => { map[p.type] = p.value; }); return `${map.day}-${map.month}-${map.year} ${map.hour}:${map.minute}:${map.second} ${(map.dayPeriod || "").toUpperCase()}`; }
+    function buildDataSignature(accList, entryList) { const accSig = (accList || []).map(a => `${a.id}|${a.name}`).join(";"); const entrySig = (entryList || []).map(r => `${r.id}|${normalizeAccountId(r.accountId)}|${normalizeType(r.type)}|${r.amount}|${r.date}|${r.category}|${r.note}|${r.timestamp}`).join(";"); return `${accSig}##${entrySig}`; }
+    function isAnyModalOpen() { return document.getElementById("installBackdrop").classList.contains("show") || document.getElementById("accountsModal").classList.contains("show") || document.getElementById("deletePinModal").classList.contains("show") || document.getElementById("entryModal").classList.contains("show"); }
+    function startAutoRefresh() { stopAutoRefresh(); autoRefreshTimer = setInterval(() => { if (!currentUser || document.hidden || isSubmitting || isSilentSyncing || isAnyModalOpen() || pendingServerSaves.size > 0) return; loadData(false, true); }, AUTO_REFRESH_MS); }
+    function stopAutoRefresh() { if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; } }
+
+    /* PROFESSIONAL NOTEBOOK LOGO SVG */
+    function buildLogoSvg(size) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="nbGrad" x1="12" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#1e3a8a"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="7" width="41" height="50" rx="8" fill="url(#nbGrad)"/>
+        <rect x="19" y="11" width="32" height="42" rx="4" fill="#ffffff"/>
+        <rect x="9" y="14" width="8" height="4.5" rx="2.25" fill="#0f172a"/>
+        <rect x="9" y="24" width="8" height="4.5" rx="2.25" fill="#0f172a"/>
+        <rect x="9" y="34" width="8" height="4.5" rx="2.25" fill="#0f172a"/>
+        <rect x="9" y="44" width="8" height="4.5" rx="2.25" fill="#0f172a"/>
+        <line x1="25" y1="20" x2="45" y2="20" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="25" y1="29" x2="46" y2="29" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="25" y1="38" x2="39" y2="38" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="47" cy="47" r="10.5" fill="#15803d" stroke="#ffffff" stroke-width="2.5"/>
+        <path d="M47 42.2V51.8M43.3 45.2H50.7M43.3 48.2H50.7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+    }
+    function renderBrandLogos() { ["bannerLogo", "authLogo", "headerLogo"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = buildLogoSvg(id === "headerLogo" ? 24 : 20); }); const popupLogo = document.getElementById("popupLogo"); if (popupLogo) popupLogo.innerHTML = buildLogoSvg(32); }
+
+    function createAppIconDataUrl(size) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 64 64">
+        <defs>
+          <linearGradient id="nbGradIcon" x1="12" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#1e3a8a"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="16" fill="#ffffff"/>
+        <rect x="14" y="7" width="41" height="50" rx="8" fill="url(#nbGradIcon)"/>
+        <rect x="19" y="11" width="32" height="42" rx="4" fill="#ffffff"/>
+        <rect x="9" y="14" width="8" height="4.5" rx="2.25" fill="#0f172a"/>
+        <rect x="9" y="24" width="8" height="4.5" rx="2.25" fill="#0f172a"/>
+        <rect x="9" y="34" width="8" height="4.5" rx="2.25" fill="#0f172a"/>
+        <rect x="9" y="44" width="8" height="4.5" rx="2.25" fill="#0f172a"/>
+        <line x1="25" y1="20" x2="45" y2="20" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="25" y1="29" x2="46" y2="29" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="25" y1="38" x2="39" y2="38" stroke="#15803d" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="47" cy="47" r="10.5" fill="#15803d" stroke="#ffffff" stroke-width="2.5"/>
+        <path d="M47 42.2V51.8M43.3 45.2H50.7M43.3 48.2H50.7" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      </svg>`;
+      return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
+    }
+    function renderPngIconDataUrl(size) {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+        const s = size / 64;
+        ctx.fillStyle = "#1d4ed8";
+        ctx.beginPath();
+        ctx.roundRect(14 * s, 7 * s, 41 * s, 50 * s, 8 * s);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.roundRect(19 * s, 11 * s, 32 * s, 42 * s, 4 * s);
+        ctx.fill();
+        ctx.fillStyle = "#0f172a";
+        [14, 24, 34, 44].forEach(y => {
+          ctx.beginPath();
+          ctx.roundRect(9 * s, y * s, 8 * s, 4.5 * s, 2.25 * s);
+          ctx.fill();
+        });
+        ctx.strokeStyle = "#1d4ed8";
+        ctx.lineWidth = 3 * s;
+        ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(25 * s, 20 * s); ctx.lineTo(45 * s, 20 * s); ctx.stroke();
+        ctx.strokeStyle = "#64748b";
+        ctx.lineWidth = 2.4 * s;
+        ctx.beginPath(); ctx.moveTo(25 * s, 29 * s); ctx.lineTo(46 * s, 29 * s); ctx.stroke();
+        ctx.strokeStyle = "#15803d";
+        ctx.beginPath(); ctx.moveTo(25 * s, 38 * s); ctx.lineTo(39 * s, 38 * s); ctx.stroke();
+        ctx.fillStyle = "#15803d";
+        ctx.beginPath();
+        ctx.arc(47 * s, 47 * s, 10.5 * s, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2 * s;
+        ctx.beginPath();
+        ctx.moveTo(47 * s, 42.2 * s); ctx.lineTo(47 * s, 51.8 * s);
+        ctx.moveTo(43.3 * s, 45.2 * s); ctx.lineTo(50.7 * s, 45.2 * s);
+        ctx.moveTo(43.3 * s, 48.2 * s); ctx.lineTo(50.7 * s, 48.2 * s);
+        ctx.stroke();
+        return canvas.toDataURL("image/png");
+      } catch (e) {
+        return createAppIconDataUrl(size);
+      }
+    }
+    function injectManifest() {
+      const icon192 = renderPngIconDataUrl(192);
+      const icon512 = renderPngIconDataUrl(512);
+
+      let appleIcon = document.querySelector('link[rel="apple-touch-icon"]');
+      if (!appleIcon) { appleIcon = document.createElement("link"); appleIcon.rel = "apple-touch-icon"; document.head.appendChild(appleIcon); }
+      appleIcon.href = icon192;
+
+      let favIcon = document.querySelector('link[rel="icon"]');
+      if (!favIcon) { favIcon = document.createElement("link"); favIcon.rel = "icon"; document.head.appendChild(favIcon); }
+      favIcon.type = "image/png";
+      favIcon.href = icon192;
+
+      const manifest = {
+        name: "CashTrack",
+        short_name: "CashTrack",
+        description: "Daily Earning & Expense Notebook",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        orientation: "portrait",
+        background_color: "#ffffff",
+        theme_color: "#ffffff",
+        icons: [
+          { src: icon192, sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
+      };
+      if (manifestBlobUrl) URL.revokeObjectURL(manifestBlobUrl);
+      manifestBlobUrl = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+      let link = document.querySelector('link[rel="manifest"]');
+      if (!link) { link = document.createElement("link"); link.rel = "manifest"; document.head.appendChild(link); }
+      link.href = manifestBlobUrl;
+    }
+    function registerInlineServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      const swCode = `
+        const CACHE_NAME = "cashtrack-v1";
+        self.addEventListener("install", event => {
+          event.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(["./"]).catch(() => {})).then(() => self.skipWaiting()));
+        });
+        self.addEventListener("activate", event => {
+          event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+        });
+        self.addEventListener("fetch", event => {
+          if (event.request.method !== "GET") return;
+          event.respondWith(
+            fetch(event.request).then(res => {
+              if (res && res.status === 200 && res.type === "basic") {
+                const clone = res.clone();
+                caches.open(CACHE_NAME).then(c => c.put(event.request, clone)).catch(() => {});
+              }
+              return res;
+            }).catch(() => caches.match(event.request))
+          );
+        });
+      `;
+      if (swBlobUrl) URL.revokeObjectURL(swBlobUrl);
+      swBlobUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
+      navigator.serviceWorker.register(swBlobUrl, { scope: "./" }).catch(() => {
+        navigator.serviceWorker.register(swBlobUrl).catch(() => {});
+      });
+    }
+    function isStandaloneApp() { return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; }
+    function refreshInstallBannerVisibility() {
+      const banner = document.getElementById("bottomInstallBanner");
+      const authEl = document.getElementById("authScreen");
+      const appEl = document.getElementById("appScreen");
+      const dismissed = sessionStorage.getItem(BANNER_DISMISSED_KEY) === "1";
+      const showSingleBanner = !isStandaloneApp() && !dismissed && (currentUser ? currentAppView === "home" : authStep === "stepMobile");
+
+      if (banner) {
+        if (showSingleBanner) banner.classList.add("show");
+        else banner.classList.remove("show");
+      }
+      if (authEl) {
+        if (!currentUser && showSingleBanner) authEl.classList.add("banner-active");
+        else authEl.classList.remove("banner-active");
+      }
+      if (appEl) {
+        if (currentUser && showSingleBanner) appEl.classList.add("banner-active");
+        else appEl.classList.remove("banner-active");
+      }
+    }
+    function dismissBottomInstallBanner() { sessionStorage.setItem(BANNER_DISMISSED_KEY, "1"); refreshInstallBannerVisibility(); }
+    function updateDownloadButtonState() { const btn = document.getElementById("downloadBtn"), txt = document.getElementById("downloadBtnText"); if (!btn || !txt) return; if (isStandaloneApp()) { btn.classList.add("installed"); txt.textContent = "Installed"; } else { btn.classList.remove("installed"); txt.textContent = "Download"; } refreshInstallBannerVisibility(); }
+    function openInstallPopup(autoTriggered = false) {
+      if (autoTriggered && (isStandaloneApp() || sessionStorage.getItem("cashtrack_popup_shown_v1") === "1" || currentUser || authStep !== "stepMobile")) return;
+      const backdrop = document.getElementById("installBackdrop"), note = document.getElementById("installNote"), confirmBtn = document.getElementById("installConfirmBtn");
+      if (isStandaloneApp()) { note.textContent = "CashTrack is already installed in your mobile App Drawer."; confirmBtn.disabled = true; confirmBtn.textContent = "Already Installed"; }
+      else if (deferredInstallPrompt) { note.textContent = "Tap Install App below to add CashTrack directly to your mobile App Drawer."; confirmBtn.disabled = false; confirmBtn.textContent = "Install App"; }
+      else { note.textContent = "If the browser prompt does not appear automatically, open Chrome menu (⋮) and tap 'Install app' or 'Add to Home screen'."; confirmBtn.disabled = false; confirmBtn.textContent = "Got It"; }
+      backdrop.classList.add("show");
+      sessionStorage.setItem("cashtrack_popup_shown_v1", "1");
+      pushNavState({ screen: "installPopup" });
+    }
+    function closeInstallPopup(syncHistory = true) { const backdrop = document.getElementById("installBackdrop"), wasOpen = backdrop.classList.contains("show"); backdrop.classList.remove("show"); if (wasOpen && syncHistory && !isHandlingPopState && window.history.state && window.history.state.screen === "installPopup") window.history.back(); }
+    async function triggerAppInstall() { if (isStandaloneApp()) { closeInstallPopup(); return; } if (!deferredInstallPrompt) { showToast("Use Chrome menu (⋮) → Install app"); closeInstallPopup(); return; } const btn = document.getElementById("installConfirmBtn"), bBtn = document.getElementById("bannerInstallBtn"); if (btn) { btn.disabled = true; btn.textContent = "Installing..."; } if (bBtn) { bBtn.disabled = true; bBtn.textContent = "..."; } deferredInstallPrompt.prompt(); const choice = await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; closeInstallPopup(); if (bBtn) { bBtn.disabled = false; bBtn.textContent = "Install"; } if (choice && choice.outcome === "accepted") { showToast("CashTrack installed to App Drawer"); updateDownloadButtonState(); } else showToast("Install cancelled"); }
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; updateDownloadButtonState(); });
+    window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; updateDownloadButtonState(); showToast("CashTrack installed"); });
+    function getPinBoxes(group) { return Array.from(document.querySelectorAll(`.pin-boxes[data-pin-group="${group}"] .pin-box`)); }
+    function getPinValue(group) { return getPinBoxes(group).map(b => b.value.replace(/\D/g, "")).join(""); }
+    function clearPinGroup(group) { pinVisibleState[group] = false; const eyeBtn = document.getElementById("eye" + group.charAt(0).toUpperCase() + group.slice(1)); if (eyeBtn) eyeBtn.classList.remove("active"); getPinBoxes(group).forEach(b => { b.type = "password"; b.value = ""; }); }
+    function togglePinEye(group) { pinVisibleState[group] = !pinVisibleState[group]; const show = pinVisibleState[group]; const eyeBtn = document.getElementById("eye" + group.charAt(0).toUpperCase() + group.slice(1)); if (eyeBtn) eyeBtn.classList.toggle("active", show); getPinBoxes(group).forEach(b => { b.type = show ? "text" : "password"; }); }
+    function setupPinInputs() { document.querySelectorAll(".pin-boxes").forEach(groupEl => { const boxes = Array.from(groupEl.querySelectorAll(".pin-box")); boxes.forEach((box, idx) => { box.addEventListener("focus", () => keepInputVisible(box)); box.addEventListener("input", () => { const digits = box.value.replace(/\D/g, ""); if (digits.length > 1) { digits.slice(0, 6 - idx).split("").forEach((ch, offset) => { if (boxes[idx + offset]) boxes[idx + offset].value = ch; }); boxes[Math.min(idx + digits.length, boxes.length - 1)].focus(); return; } box.value = digits; if (digits && idx < boxes.length - 1) boxes[idx + 1].focus(); }); box.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !box.value && idx > 0) { boxes[idx - 1].value = ""; boxes[idx - 1].focus(); } }); box.addEventListener("paste", (e) => { e.preventDefault(); const text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6); if (!text) return; text.split("").forEach((ch, i) => { if (boxes[i]) boxes[i].value = ch; }); const focusIdx = Math.min(text.length, boxes.length) - 1; if (focusIdx >= 0) boxes[focusIdx].focus(); }); }); }); }
+    function syncViewportHeight() { const vv = window.visualViewport; if (vv) { document.documentElement.style.setProperty("--vh-height", `${Math.round(vv.height)}px`); document.documentElement.style.setProperty("--vv-top", `${Math.max(0, Math.round(vv.offsetTop))}px`); } else { document.documentElement.style.setProperty("--vh-height", `${window.innerHeight}px`); document.documentElement.style.setProperty("--vv-top", "0px"); } }
+    function keepInputVisible(el) { if (!el) return; setTimeout(() => { try { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }, 160); }
+    function pushNavState(stateObj) { if (isHandlingPopState) return; try { window.history.pushState(stateObj, "", window.location.href); } catch (e) {} }
+    function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => { t.style.display = "none"; }, 2500); }
+
+    function showHomeSkeleton() {
+      const listEl = document.getElementById("dashboardAccountsList");
+      if (!listEl) return;
+      listEl.innerHTML = Array(3).fill(0).map(() => `
+        <div class="skel-card">
+          <div class="skel-left">
+            <div class="shimmer skel-line" style="width:65%;"></div>
+            <div class="shimmer skel-line sm" style="width:42%;"></div>
+          </div>
+          <div class="skel-right">
+            <div class="shimmer skel-line sm" style="width:60%;"></div>
+            <div class="shimmer skel-line lg" style="width:88%;"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function showDetailSkeleton() {
+      const listEl = document.getElementById("entryList");
+      if (!listEl) return;
+      listEl.innerHTML = Array(4).fill(0).map(() => `
+        <div class="skel-entry">
+          <div class="skel-left">
+            <div class="shimmer skel-line" style="width:55%;"></div>
+            <div class="shimmer skel-line sm" style="width:38%;"></div>
+            <div class="shimmer skel-line sm" style="width:45%;"></div>
+          </div>
+          <div class="skel-right">
+            <div class="shimmer skel-line lg" style="width:72%;"></div>
+            <div class="shimmer skel-line sm" style="width:48%;"></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function getAccountBalanceMeta(accId, netVal) {
+      const isMain = normalizeAccountId(accId) === "MAIN";
+      const val = Number(netVal) || 0;
+      if (isMain) {
+        return {
+          label: "Net Balance",
+          text: formatRupee(Math.abs(val)),
+          cls: val >= 0 ? "pos" : "neg"
+        };
+      }
+      if (val > 0) {
+        return {
+          label: "No Dues",
+          text: formatRupee(val),
+          cls: "pos"
+        };
+      }
+      return {
+        label: "Net Dues",
+        text: formatRupee(Math.abs(val)),
+        cls: "neg"
+      };
+    }
+
+    function renderAuthStep(stepId, metaText, pushHistory = true) {
+      authStep = stepId; document.querySelectorAll(".auth-step").forEach(el => el.classList.remove("active")); document.getElementById(stepId).classList.add("active"); document.getElementById("verifyBox").classList.remove("show"); document.querySelector(".auth-body").scrollTop = 0; refreshInstallBannerVisibility();
+      const heading = document.getElementById("authHeading"), sub = document.getElementById("authSub"), btn = document.getElementById("authActionBtn");
+      btn.className = "auth-btn"; btn.disabled = false;
+      if (stepId === "stepMobile") { heading.textContent = "Mobile Number"; sub.textContent = "Enter your 10-digit mobile number to continue"; btn.textContent = "Next"; if (pushHistory) pushNavState({ screen: "auth", step: "stepMobile" }); const inp = document.getElementById("authMobile"); setTimeout(() => { inp.focus(); keepInputVisible(inp); }, 100); }
+      else if (stepId === "stepLoginPin") { heading.textContent = "Enter PIN"; sub.textContent = "Enter your 6-digit PIN to sign in"; document.getElementById("loginUserMeta").textContent = metaText || `+91 ${tempMobile}`; btn.textContent = "Login"; if (pushHistory) pushNavState({ screen: "auth", step: "stepLoginPin", meta: metaText || `+91 ${tempMobile}` }); const firstBox = getPinBoxes("login")[0]; if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100); }
+      else if (stepId === "stepRegisterName") { heading.textContent = "Your Name"; sub.textContent = "Account not found. Enter your name to register"; document.getElementById("regNameMeta").textContent = `Mobile: +91 ${tempMobile}`; btn.textContent = "Next"; if (pushHistory) pushNavState({ screen: "auth", step: "stepRegisterName" }); const inp = document.getElementById("regName"); setTimeout(() => { inp.focus(); keepInputVisible(inp); }, 100); }
+      else if (stepId === "stepSetPin") { heading.textContent = "Set PIN"; sub.textContent = "Create a 6-digit security PIN"; document.getElementById("setPinMeta").textContent = `${tempName} • +91 ${tempMobile}`; btn.textContent = "Next"; if (pushHistory) pushNavState({ screen: "auth", step: "stepSetPin" }); const firstBox = getPinBoxes("set")[0]; if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100); }
+      else if (stepId === "stepConfirmPin") { heading.textContent = "Confirm PIN"; sub.textContent = "Re-enter the same 6-digit PIN"; document.getElementById("confirmPinMeta").textContent = `${tempName} • +91 ${tempMobile}`; btn.textContent = "Register"; btn.classList.add("register"); if (pushHistory) pushNavState({ screen: "auth", step: "stepConfirmPin" }); const firstBox = getPinBoxes("confirm")[0]; if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100); }
+    }
+
+    function forgotPin() { window.open(`https://wa.me/${supportWA}?text=${encodeURIComponent(`Hello CashTrack Support, I forgot my 6-digit PIN. My registered mobile number is ${tempMobile}. Please help me reset my PIN.`)}`, "_blank"); }
+
+    async function handleAuthAction() {
+      if (isAuthBusy) return;
+      if (authStep === "stepMobile") {
+        const mob = document.getElementById("authMobile").value.replace(/\D/g, "").slice(-10);
+        if (mob.length !== 10) { showToast("Please enter a valid 10-digit mobile number"); return; }
+        isAuthBusy = true; tempMobile = mob;
+        const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Verifying..."; document.getElementById("verifyBox").classList.add("show");
+        try { const json = await postGas({ action: "checkMobile", mobile: mob }); if (json.status === "ok") { if (json.supportWhatsApp) supportWA = json.supportWhatsApp; if (json.registered) { clearPinGroup("login"); renderAuthStep("stepLoginPin", `${json.name} • +91 ${mob}`); } else { document.getElementById("regName").value = ""; clearPinGroup("set"); clearPinGroup("confirm"); renderAuthStep("stepRegisterName"); } } else { showToast(json.message || "Verification failed"); renderAuthStep("stepMobile", "", false); } } catch (err) { showToast("Network error. Please try again."); renderAuthStep("stepMobile", "", false); } finally { isAuthBusy = false; btn.disabled = false; }
+        return;
+      }
+      if (authStep === "stepLoginPin") {
+        const pin = getPinValue("login"); if (pin.length !== 6) { showToast("Please enter your 6-digit PIN"); return; }
+        isAuthBusy = true; const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Logging in...";
+        try { const json = await postGas({ action: "login", mobile: tempMobile, pin }); if (json.status === "ok") { currentUser = json.user; localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); showToast("Login successful"); showApp(); } else showToast(json.message || "Incorrect PIN"); } catch (err) { showToast("Network error"); } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = "Login"; }
+        return;
+      }
+      if (authStep === "stepRegisterName") { const name = document.getElementById("regName").value.trim(); if (!name) { showToast("Please enter your full name"); return; } tempName = name; renderAuthStep("stepSetPin"); return; }
+      if (authStep === "stepSetPin") { const pin = getPinValue("set"); if (pin.length !== 6) { showToast("Please set a 6-digit PIN"); return; } tempPin = pin; clearPinGroup("confirm"); renderAuthStep("stepConfirmPin"); return; }
+      if (authStep === "stepConfirmPin") {
+        const cPin = getPinValue("confirm"); if (cPin !== tempPin) { showToast("PINs do not match"); return; }
+        isAuthBusy = true; const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Registering...";
+        try { const json = await postGas({ action: "register", mobile: tempMobile, name: tempName, pin: tempPin }); if (json.status === "ok") { currentUser = json.user; localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); showToast("Account created"); showApp(); } else showToast(json.message || "Registration failed"); } catch (err) { showToast("Network error"); } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = "Register"; }
+      }
+    }
+
+    window.addEventListener("popstate", (event) => {
+      isHandlingPopState = true; const state = event.state;
+      if (document.getElementById("installBackdrop").classList.contains("show")) { closeInstallPopup(false); isHandlingPopState = false; return; }
+      if (document.getElementById("deletePinModal").classList.contains("show")) { closeDeletePinModal(false); isHandlingPopState = false; return; }
+      if (document.getElementById("accountsModal").classList.contains("show")) { closeAccountsModal(false); isHandlingPopState = false; return; }
+      if (document.getElementById("entryModal").classList.contains("show")) { closeModal(false); isHandlingPopState = false; return; }
+      if (currentUser) {
+        if (currentAppView === "detail") {
+          showDashboardHome(false);
+          isHandlingPopState = false;
+          return;
+        }
+        if (backExitArmed) { backExitArmed = false; isHandlingPopState = false; return; }
+        backExitArmed = true; pushNavState({ screen: "home" }); showToast("Press back again to exit"); setTimeout(() => { backExitArmed = false; }, 2200);
+        isHandlingPopState = false; return;
+      }
+      if (state && state.screen === "auth" && state.step) renderAuthStep(state.step, state.meta || "", false);
+      else { if (authStep !== "stepMobile") renderAuthStep("stepMobile", "", false); else if (!backExitArmed) { backExitArmed = true; pushNavState({ screen: "auth", step: "stepMobile" }); showToast("Press back again to exit"); setTimeout(() => { backExitArmed = false; }, 2200); } }
+      isHandlingPopState = false;
+    });
+
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && currentUser && !isSubmitting && !isSilentSyncing && !isAnyModalOpen() && pendingServerSaves.size === 0) loadData(false, true); });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderBrandLogos(); injectManifest(); registerInlineServiceWorker(); updateDownloadButtonState(); setupPinInputs(); syncViewportHeight();
+      if (window.visualViewport) { window.visualViewport.addEventListener("resize", syncViewportHeight); window.visualViewport.addEventListener("scroll", syncViewportHeight); }
+      window.addEventListener("resize", syncViewportHeight);
+      document.querySelectorAll("#authScreen input, #entryModal input, #entryModal select, #accountsModal input, #deletePinModal input").forEach(inp => inp.addEventListener("focus", () => keepInputVisible(inp)));
+      const savedUser = localStorage.getItem(USER_KEY);
+      if (savedUser) { try { currentUser = JSON.parse(savedUser); if (currentUser && currentUser.mobile) { showApp(); return; } } catch (e) {} }
+      try { window.history.replaceState({ screen: "auth", step: "stepMobile" }, "", window.location.href); } catch (e) {}
+      renderAuthStep("stepMobile", "", false);
+      installPopupTimer = setTimeout(() => {
+        refreshInstallBannerVisibility();
+        openInstallPopup(true);
+      }, 650);
+    });
+
+    function logout() { if (!confirm("Are you sure you want to logout?")) return; stopAutoRefresh(); pendingServerSaves.clear(); localStorage.removeItem(USER_KEY); currentUser = null; allEntries = []; accounts = []; lastDataSignature = ""; hasInitialDataLoaded = false; activeAccountId = "MAIN"; activeAccountName = "My Earning & Expense"; currentAppView = "home"; document.getElementById("authMobile").value = ""; document.getElementById("appScreen").style.display = "none"; document.getElementById("authScreen").style.display = "flex"; updateDownloadButtonState(); renderAuthStep("stepMobile"); }
+
+    function showApp() {
+      if (installPopupTimer) { clearTimeout(installPopupTimer); installPopupTimer = null; }
+      closeInstallPopup(false);
+      document.getElementById("authScreen").style.display = "none";
+      document.getElementById("appScreen").style.display = "block";
+      document.getElementById("headerUser").textContent = `${currentUser.name} • ${currentUser.mobile}`;
+      document.getElementById("entryDate").value = getTodayISO();
+      accounts = []; allEntries = []; lastDataSignature = ""; hasInitialDataLoaded = false;
+      currentAppView = "home";
+      document.getElementById("appScreen").classList.remove("in-detail");
+      document.getElementById("dashboardHomeView").style.display = "block";
+      document.getElementById("accountDetailView").style.display = "none";
+      document.getElementById("detailBottomBar").classList.remove("show");
+      refreshInstallBannerVisibility();
+      showHomeSkeleton();
+      showDetailSkeleton();
+      try { window.history.replaceState({ screen: "home" }, "", window.location.href); } catch (e) {}
+      loadData(false, false);
+      startAutoRefresh();
+    }
+
+    function showDashboardHome(syncHistory = true) {
+      currentAppView = "home";
+      document.getElementById("appScreen").classList.remove("in-detail");
+      document.getElementById("dashboardHomeView").style.display = "block";
+      document.getElementById("accountDetailView").style.display = "none";
+      document.getElementById("detailBottomBar").classList.remove("show");
+      refreshInstallBannerVisibility();
+      if (!hasInitialDataLoaded) showHomeSkeleton();
+      else renderDashboardHome();
+      if (syncHistory && !isHandlingPopState) pushNavState({ screen: "home" });
+    }
+
+    function openAccountDashboard(accId, accName) {
+      activeAccountId = normalizeAccountId(accId);
+      activeAccountName = accName || "My Earning & Expense";
+      currentAppView = "detail";
+      document.getElementById("appScreen").classList.add("in-detail");
+      document.getElementById("dashboardHomeView").style.display = "none";
+      document.getElementById("accountDetailView").style.display = "block";
+      document.getElementById("detailBottomBar").classList.add("show");
+      refreshInstallBannerVisibility();
+      updateAccountUI();
+      if (!hasInitialDataLoaded) showDetailSkeleton();
+      else setQuickRange("month");
+      pushNavState({ screen: "detail", accountId: activeAccountId });
+    }
+
+    function renderDashboardHome() {
+      const listEl = document.getElementById("dashboardAccountsList");
+      if (!listEl) return;
+      const mainBal = calcLocalBalance("MAIN");
+      const mainMeta = getAccountBalanceMeta("MAIN", mainBal);
+      let html = `
+        <div class="dash-acc-card" onclick="openAccountDashboard('MAIN', 'My Earning & Expense')">
+          <div class="dash-acc-left">
+            <div class="dash-acc-name">My Earning & Expense</div>
+            <div class="dash-acc-sub">Personal Earning / Expense</div>
+          </div>
+          <div class="dash-acc-right">
+            <div class="dash-acc-bal-label">${mainMeta.label}</div>
+            <div class="dash-acc-bal ${mainMeta.cls}">${mainMeta.text}</div>
+          </div>
+        </div>
+      `;
+
+      accounts.forEach(acc => {
+        const bal = calcLocalBalance(acc.id);
+        const meta = getAccountBalanceMeta(acc.id, bal);
+        const safeName = String(acc.name || "").replace(/'/g, "\\'");
+        html += `
+          <div class="dash-acc-card" onclick="openAccountDashboard('${acc.id}', '${safeName}')">
+            <div class="dash-acc-left">
+              <div class="dash-acc-name">${acc.name}</div>
+              <div class="dash-acc-sub">Paid / Due Khata</div>
+            </div>
+            <div class="dash-acc-right">
+              <div class="dash-acc-bal-label">${meta.label}</div>
+              <div class="dash-acc-bal ${meta.cls}">${meta.text}</div>
+              <button type="button" class="del-btn" style="margin-top:6px;" onclick="event.stopPropagation(); openDeletePinModal('account', '${acc.id}', 'Enter your 6-digit PIN to delete &quot;${safeName}&quot;.')">Delete</button>
+            </div>
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = html;
+    }
+
+    function updateAccountUI() {
+      const isMain = normalizeAccountId(activeAccountId) === "MAIN";
+      document.getElementById("detailAccountTitle").textContent = activeAccountName;
+      document.getElementById("netLabel").textContent = isMain ? "Net Balance" : "Net Dues";
+      document.getElementById("statEarnTitle").textContent = isMain ? "Total Earning" : "Total Paid";
+      document.getElementById("statExpTitle").textContent = isMain ? "Total Expense" : "Total Due";
+      document.getElementById("fabPosBtn").textContent = isMain ? "+ Earning" : "+ Paid";
+      document.getElementById("fabNegBtn").textContent = isMain ? "- Expense" : "- Due";
+    }
+
+    function openAddAccountModal() {
+      document.getElementById("newAccountName").value = "";
+      document.getElementById("accountsModal").classList.add("show");
+      pushNavState({ screen: "accountsModal" });
+      const inp = document.getElementById("newAccountName");
+      if (inp) setTimeout(() => { inp.focus(); keepInputVisible(inp); }, 120);
+    }
+    function closeAccountsModal(syncHistory = true) { const wasOpen = document.getElementById("accountsModal").classList.contains("show"); document.getElementById("accountsModal").classList.remove("show"); if (wasOpen && syncHistory && !isHandlingPopState && window.history.state && window.history.state.screen === "accountsModal") window.history.back(); }
+
+    function openDeletePinModal(mode, targetId, labelText) { pendingDeleteMode = mode; pendingDeleteTargetId = targetId; document.getElementById("deletePinTitle").textContent = mode === "account" ? "Verify PIN to Delete Account" : "Verify PIN to Delete Entry"; document.getElementById("deletePinTargetText").textContent = labelText || "Enter your 6-digit PIN to delete."; clearPinGroup("deletePin"); document.getElementById("deletePinModal").classList.add("show"); pushNavState({ screen: "deletePinModal" }); const firstBox = getPinBoxes("deletePin")[0]; if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 120); }
+    function closeDeletePinModal(syncHistory = true) { const wasOpen = document.getElementById("deletePinModal").classList.contains("show"); document.getElementById("deletePinModal").classList.remove("show"); pendingDeleteMode = ""; pendingDeleteTargetId = ""; if (wasOpen && syncHistory && !isHandlingPopState && window.history.state && window.history.state.screen === "deletePinModal") window.history.back(); }
+
+    function calcLocalBalance(accId) { const target = normalizeAccountId(accId); let bal = 0; allEntries.forEach(item => { if (normalizeAccountId(item.accountId) === target) { const amt = Number(item.amount) || 0; bal += isPositiveType(item.type) ? amt : -amt; } }); return bal; }
+
+    async function createAccount(e) {
+      e.preventDefault(); if (!currentUser) return;
+      const inp = document.getElementById("newAccountName"), name = inp.value.trim(); if (!name) return;
+      const btn = document.getElementById("addAccBtn"); btn.disabled = true; btn.textContent = "Creating...";
+      try {
+        const json = await postGas({ action: "addAccount", mobile: currentUser.mobile, name });
+        if (json && json.status === "ok" && json.account) {
+          const newAcc = { id: String(json.account.id).trim(), mobile: currentUser.mobile, name: String(json.account.name || name).trim() };
+          accounts.unshift(newAcc);
+          lastDataSignature = buildDataSignature(accounts, allEntries);
+          saveCache(currentUser.mobile, accounts, allEntries);
+          inp.value = "";
+          closeAccountsModal();
+          renderDashboardHome();
+          showToast("Account created");
+        } else showToast((json && json.message) || "Error creating account");
+      } catch (err) { showToast("Network error"); }
+      finally { btn.disabled = false; btn.textContent = "+ Create Account"; }
+    }
+
+    async function confirmDeleteWithPin(e) {
+      e.preventDefault(); if (!currentUser || !pendingDeleteTargetId || !pendingDeleteMode) return;
+      const pin = getPinValue("deletePin"); if (pin.length !== 6) { showToast("Please enter your 6-digit PIN"); return; }
+      const btn = document.getElementById("confirmDeletePinBtn"); btn.disabled = true; btn.textContent = "Verifying...";
+      const mode = pendingDeleteMode, targetId = pendingDeleteTargetId;
+      try {
+        if (mode === "account") {
+          const json = await postGas({ action: "deleteAccount", mobile: currentUser.mobile, accountId: targetId, pin });
+          if (json && json.status === "ok") { accounts = accounts.filter(a => a.id !== targetId); lastDataSignature = buildDataSignature(accounts, allEntries); saveCache(currentUser.mobile, accounts, allEntries); renderDashboardHome(); closeDeletePinModal(); showToast("Account deleted"); }
+          else showToast((json && json.message) || "Incorrect PIN");
+        } else if (mode === "entry") {
+          const json = await postGas({ action: "delete", mobile: currentUser.mobile, id: targetId, pin });
+          if (json && json.status === "ok") { const mirrorId = targetId + "_EXP"; allEntries = allEntries.filter(item => item.id !== targetId && item.id !== mirrorId); lastDataSignature = buildDataSignature(accounts, allEntries); saveCache(currentUser.mobile, accounts, allEntries); renderDashboardHome(); renderEntries(); closeDeletePinModal(); showToast("Deleted"); }
+          else showToast((json && json.message) || "Incorrect PIN");
+        }
+      } catch (err) { showToast("Network error"); }
+      finally { btn.disabled = false; btn.textContent = "Verify & Delete"; }
+    }
+
+    function saveCache(mobile, accList, entryList) {
+      try { localStorage.setItem(`${CACHE_KEY}_${mobile}`, JSON.stringify({ accounts: accList, entries: entryList })); } catch (e) {}
+    }
+
+    function openPrimaryEntry() { openModal(normalizeAccountId(activeAccountId) === "MAIN" ? "Earning" : "Paid"); }
+    function openSecondaryEntry() { openModal(normalizeAccountId(activeAccountId) === "MAIN" ? "Expense" : "Due"); }
+    function getTodayISO() { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`; }
+    function getMonthStartISO() { const now = new Date(); return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`; }
+    function toISO(dateStr) { if (!dateStr) return ""; const s = String(dateStr).trim(); const dmy = s.match(/^(\d{2})-(\d{2})-(\d{4})$/); return dmy ? `${dmy[3]}-${dmy[2]}-${dmy[1]}` : s; }
+    function toDDMMYYYY(dateStr) { if (!dateStr) return ""; const s = String(dateStr).trim(); const ymd = s.match(/^(\d{4})-(\d{2})-(\d{2})$/); return ymd ? `${ymd[3]}-${ymd[2]}-${ymd[1]}` : s; }
+    function formatRupee(num) { return "₹" + Number(num || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 }); }
+    function formatDateTimeDisplay(item) { const d = toDDMMYYYY(item.date || item.dateISO || ""); let timePart = ""; if (item.timestamp) { const parts = String(item.timestamp).trim().split(" "); timePart = parts.length >= 2 ? parts.slice(1).join(" ") : item.timestamp; } return timePart ? `${d} • ${timePart}` : d; }
+    function attachRunningBalances(entries) { let running = 0; const balances = new Array(entries.length); for (let i = entries.length - 1; i >= 0; i--) { const amt = Number(entries[i].amount) || 0; if (isPositiveType(entries[i].type)) running += amt; else running -= amt; balances[i] = running; } return entries.map((item, idx) => ({ ...item, computedBalance: balances[idx] })); }
+    function setQuickRange(mode) { document.querySelectorAll(".q-btn").forEach(b => b.classList.remove("active")); const today = getTodayISO(); if (mode === "today") { document.getElementById("fromDate").value = today; document.getElementById("toDate").value = today; document.getElementById("qToday").classList.add("active"); } else if (mode === "month") { document.getElementById("fromDate").value = getMonthStartISO(); document.getElementById("toDate").value = today; document.getElementById("qMonth").classList.add("active"); } else { document.getElementById("fromDate").value = ""; document.getElementById("toDate").value = ""; document.getElementById("qAll").classList.add("active"); } renderEntries(); }
+    function onManualDateChange() { document.querySelectorAll(".q-btn").forEach(b => b.classList.remove("active")); renderEntries(); }
+    function setEntryType(type) { currentType = normalizeType(type); const isPos = isPositiveType(currentType), titleEl = document.getElementById("modalTitle"), saveBtn = document.getElementById("saveBtn"); titleEl.textContent = "Add " + currentType; titleEl.className = "modal-title " + (isPos ? "earning" : "expense"); saveBtn.className = "save-btn " + (isPos ? "earning" : "expense"); let cats = EXP_CATS; if (currentType === "Earning") cats = EARN_CATS; else if (currentType === "Paid") cats = PAID_CATS; else if (currentType === "Due") cats = DUE_CATS; document.getElementById("entryCategory").innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join(""); }
+    function openModal(type) { setEntryType(type); document.getElementById("entryDate").value = getTodayISO(); document.getElementById("entryAmount").value = ""; document.getElementById("entryNote").value = ""; document.getElementById("entryModal").classList.add("show"); document.getElementById("entryModal").scrollTop = 0; pushNavState({ screen: "modal" }); const inp = document.getElementById("entryAmount"); setTimeout(() => { inp.focus(); keepInputVisible(inp); }, 140); }
+    function closeModal(syncHistory = true) { const wasOpen = document.getElementById("entryModal").classList.contains("show"); document.getElementById("entryModal").classList.remove("show"); if (wasOpen && syncHistory && !isHandlingPopState && window.history.state && window.history.state.screen === "modal") window.history.back(); }
+
+    async function loadData(showMsg, silentOnly) {
+      if (!currentUser || isSilentSyncing) return;
+      isSilentSyncing = true;
+      if (!silentOnly && !hasInitialDataLoaded) {
+        showHomeSkeleton();
+        showDetailSkeleton();
+      }
+      try {
+        const [accRes, listRes] = await Promise.all([
+          fetch(`${SCRIPT_URL}?action=listAccounts&mobile=${encodeURIComponent(currentUser.mobile)}`),
+          fetch(`${SCRIPT_URL}?action=list&mobile=${encodeURIComponent(currentUser.mobile)}`)
+        ]);
+        const accJson = await accRes.json(), listJson = await listRes.json();
+        const nextAccounts = accJson.status === "ok" ? (accJson.data || []) : accounts;
+        let nextEntries = listJson.status === "ok" ? (listJson.data || []) : allEntries;
+        if (pendingServerSaves.size > 0) {
+          const serverIds = new Set(nextEntries.map(r => String(r.id)));
+          const stillPending = allEntries.filter(it => it._pending && !serverIds.has(String(it.id)));
+          nextEntries = stillPending.concat(nextEntries);
+        }
+        const nextSignature = buildDataSignature(nextAccounts, nextEntries);
+        const hasNewData = nextSignature !== lastDataSignature;
+        accounts = nextAccounts; allEntries = nextEntries;
+        hasInitialDataLoaded = true;
+        saveCache(currentUser.mobile, accounts, allEntries);
+        if (hasNewData || !silentOnly) {
+          lastDataSignature = nextSignature;
+          renderDashboardHome();
+          if (currentAppView === "detail") renderEntries();
+          if (hasNewData && silentOnly) showToast("Updated");
+        }
+        if (showMsg) showToast(hasNewData ? "Synced" : "Up to date");
+      } catch (err) {
+        hasInitialDataLoaded = true;
+        if (!silentOnly) {
+          renderDashboardHome();
+          if (currentAppView === "detail") renderEntries();
+        }
+        if (showMsg) showToast("Network error while fetching sheet");
+      }
+      finally { isSilentSyncing = false; }
+    }
+
+    function saveEntry(e) {
+      e.preventDefault(); if (!currentUser) return;
+      const amount = Number(document.getElementById("entryAmount").value), date = document.getElementById("entryDate").value, category = document.getElementById("entryCategory").value, note = document.getElementById("entryNote").value.trim();
+      if (!amount || amount <= 0) { showToast("Please enter a valid amount"); return; }
+
+      const accountId = normalizeAccountId(activeAccountId), type = normalizeType(currentType), stamp = Date.now();
+      const tempId = "TMP_" + stamp + "_" + Math.random().toString(36).slice(2, 6);
+      const mirrorTempId = tempId + "_EXP";
+      const displayDate = isoToDDMMYYYY(date), timestamp = formatNowIST();
+      const prevBal = calcLocalBalance(accountId);
+      const lastBalance = isPositiveType(type) ? prevBal + amount : prevBal - amount;
+
+      const snapshotEntries = allEntries.slice(), snapshotSig = lastDataSignature;
+      const newItems = [{ id: tempId, mobile: currentUser.mobile, accountId, date: displayDate, dateISO: date, type, category, amount, note, timestamp, lastBalance, _pending: true }];
+
+      if (accountId !== "MAIN" && type === "Paid") {
+        const prevMainBal = calcLocalBalance("MAIN");
+        newItems.unshift({ id: mirrorTempId, mobile: currentUser.mobile, accountId: "MAIN", date: displayDate, dateISO: date, type: "Expense", category: "Account Paid", amount, note: note ? `${activeAccountName} • ${note}` : activeAccountName, timestamp, lastBalance: prevMainBal - amount, _pending: true });
+      }
+
+      pendingServerSaves.set(tempId, { mirrorTempId, snapshotEntries, snapshotSig });
+      allEntries = newItems.concat(allEntries);
+      lastDataSignature = buildDataSignature(accounts, allEntries);
+      saveCache(currentUser.mobile, accounts, allEntries);
+      renderDashboardHome(); renderEntries(); closeModal(); showToast("Saved");
+
+      isSubmitting = true;
+      postGas({ action: "add", mobile: currentUser.mobile, accountId, type, amount, date, category, note })
+        .then(json => {
+          pendingServerSaves.delete(tempId);
+          if (json && json.status === "ok" && json.item) {
+            const serverItem = { ...json.item, accountId: normalizeAccountId(json.item.accountId || accountId), type: normalizeType(json.item.type || type) };
+            let replacedTemp = false, replacedMirror = false;
+            allEntries = allEntries.map(it => {
+              if (it.id === tempId) { replacedTemp = true; return serverItem; }
+              if (json.mirrorItem && it.id === mirrorTempId) { replacedMirror = true; return { ...json.mirrorItem, accountId: "MAIN", type: "Expense" }; }
+              return it;
+            });
+            if (!replacedTemp) allEntries.unshift(serverItem);
+            if (json.mirrorItem && !replacedMirror) allEntries.unshift({ ...json.mirrorItem, accountId: "MAIN", type: "Expense" });
+            lastDataSignature = buildDataSignature(accounts, allEntries);
+            saveCache(currentUser.mobile, accounts, allEntries);
+            renderDashboardHome(); renderEntries();
+          } else {
+            allEntries = snapshotEntries; lastDataSignature = snapshotSig; renderDashboardHome(); renderEntries(); showToast((json && json.message) || "Sync failed");
+          }
+        })
+        .catch(() => { pendingServerSaves.delete(tempId); showToast("Sync pending"); })
+        .finally(() => { isSubmitting = pendingServerSaves.size > 0; });
+    }
+
+    function deleteEntry(id) { openDeletePinModal("entry", id, "Enter your 6-digit PIN to delete this entry."); }
+
+    function renderEntries() {
+      const from = document.getElementById("fromDate").value, to = document.getElementById("toDate").value;
+      const targetAcc = normalizeAccountId(activeAccountId);
+      const accountEntries = allEntries.filter(item => normalizeAccountId(item.accountId) === targetAcc);
+      const withBalances = attachRunningBalances(accountEntries);
+      const filtered = withBalances.filter(item => { const iso = item.dateISO || toISO(item.date); if (from && iso && iso < from) return false; if (to && iso && iso > to) return false; return true; });
+      let pos = 0, neg = 0;
+      filtered.forEach(item => { if (isPositiveType(item.type)) pos += Number(item.amount) || 0; else neg += Number(item.amount) || 0; });
+      const net = pos - neg;
+      const meta = getAccountBalanceMeta(targetAcc, net);
+      document.getElementById("netLabel").textContent = meta.label;
+      const balEl = document.getElementById("totalBalance");
+      balEl.textContent = meta.text;
+      balEl.className = `bal-amount ${targetAcc === "MAIN" ? "" : meta.cls}`;
+      document.getElementById("totalEarning").textContent = formatRupee(pos);
+      document.getElementById("totalExpense").textContent = formatRupee(neg);
+      document.getElementById("entryCount").textContent = `${filtered.length} items`;
+      const listEl = document.getElementById("entryList");
+      if (filtered.length === 0) {
+        const hasOtherDates = accountEntries.length > 0;
+        listEl.innerHTML = `<div class="empty-state">${hasOtherDates ? `No entries in selected date range (${accountEntries.length} total in ${activeAccountName}).` : `No entries found for ${activeAccountName}.`}${hasOtherDates ? `<div><button type="button" class="empty-btn" onclick="setQuickRange('all')">Show All Dates</button></div>` : ""}</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(item => {
+        const normType = normalizeType(item.type), isPos = isPositiveType(normType), cls = isPos ? "earning" : "expense", sign = isPos ? "+" : "-";
+        const lastBal = item.computedBalance !== undefined ? item.computedBalance : (item.lastBalance || 0);
+        return `<div class="entry-card ${cls}"><div class="entry-left"><div class="entry-cat">${item.category} <span style="font-size:11px; color:var(--muted); font-weight:700;">(${normType})</span></div>${item.note ? `<div class="entry-note">${item.note}</div>` : ""}<div class="entry-date">${formatDateTimeDisplay(item)}</div><div class="entry-bal">Last Balance: ${formatRupee(lastBal)}</div></div><div class="entry-right"><div class="entry-amt ${cls}">${sign}${formatRupee(item.amount)}</div><button class="del-btn" onclick="deleteEntry('${item.id}')">Delete</button></div></div>`;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
