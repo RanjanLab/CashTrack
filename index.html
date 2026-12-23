@@ -373,8 +373,8 @@
           <span class="filter-title">Date Range Filter</span>
           <div class="quick-btns">
             <button class="q-btn" id="qToday" onclick="setQuickRange('today')">Today</button>
-            <button class="q-btn active" id="qMonth" onclick="setQuickRange('month')">This Month</button>
-            <button class="q-btn" id="qAll" onclick="setQuickRange('all')">All</button>
+            <button class="q-btn" id="qMonth" onclick="setQuickRange('month')">This Month</button>
+            <button class="q-btn active" id="qAll" onclick="setQuickRange('all')">All</button>
           </div>
         </div>
         <div class="date-inputs">
@@ -867,7 +867,7 @@
       refreshInstallBannerVisibility();
       updateAccountUI();
       if (!hasInitialDataLoaded) showDetailSkeleton();
-      else setQuickRange("month");
+      else setQuickRange("all");
       pushNavState({ screen: "detail", accountId: activeAccountId });
     }
 
