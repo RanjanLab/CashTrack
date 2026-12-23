@@ -10,9 +10,9 @@
   <title>CashTrack — Daily Earning & Expense</title>
   <style>
     :root { --action-blue: #1d4ed8; --action-blue-dark: #1e40af; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #334155; --border: #cbd5e1; --green: #15803d; --green-bg: #dcfce7; --red: #b91c1c; --red-bg: #fee2e2; --shadow: 0 4px 14px rgba(15, 23, 42, 0.06); --vh-height: 100dvh; --vv-top: 0px; }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
-    input, textarea, select { user-select: text; }
-    html, body { background: #ffffff; color: var(--text); min-height: var(--vh-height); }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; font-family: Arial, sans-serif; }
+    input, textarea, select { user-select: text; font-family: Arial, sans-serif; }
+    html, body { background: #ffffff; color: var(--text); min-height: var(--vh-height); font-family: Arial, sans-serif; }
     body { background: var(--bg); }
     .logo-mark { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; background: #1d4ed8; border: none; box-shadow: 0 2px 6px rgba(29, 78, 216, 0.22); flex-shrink: 0; overflow: hidden; }
     .logo-sm { width: 28px; height: 28px; border-radius: 8px; }
@@ -49,20 +49,22 @@
     .link-btn { background: none; border: none; color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px; }
     .link-btn.wa { color: var(--green); }
 
-    /* SINGLE PROFESSIONAL BOTTOM-UP INSTALL BANNER (Login + Dashboard) */
-    .bottom-install-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 155; background: #ffffff; border-top: 1px solid #bfdbfe; box-shadow: 0 -10px 28px rgba(15, 23, 42, 0.12); padding: 11px 14px calc(11px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 10px; transform: translateY(105%); opacity: 0; pointer-events: none; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease; }
+    /* LARGE, BOLD BOTTOM-UP INSTALL BANNER (Clear from a distance) */
+    .bottom-install-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 155; background: #ffffff; border-top: 2px solid var(--action-blue); box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.16); padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 12px; transform: translateY(105%); opacity: 0; pointer-events: none; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease; }
     .bottom-install-banner.show { transform: translateY(0); opacity: 1; pointer-events: auto; }
-    #authScreen.banner-active .auth-footer { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-    #appScreen.banner-active { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
-    #appScreen.in-detail.banner-active { padding-bottom: calc(152px + env(safe-area-inset-bottom, 0px)); }
-    #appScreen.banner-active .bottom-bar.show { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
-    .banner-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .banner-tag { font-size: 10px; font-weight: 800; color: var(--action-blue); background: #dbeafe; padding: 1px 7px; border-radius: 99px; display: inline-block; margin-bottom: 2px; }
-    .banner-title { font-size: 13px; font-weight: 900; color: var(--text); line-height: 1.15; }
-    .banner-sub { font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .banner-install-btn { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: none; padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25); }
-    .banner-close-btn { background: #ffffff; border: 1px solid var(--border); color: var(--text); width: 28px; height: 28px; border-radius: 50%; font-size: 14px; font-weight: 800; cursor: pointer; }
+    #authScreen.banner-active .auth-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+    #appScreen.banner-active { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+    #appScreen.in-detail.banner-active { padding-bottom: calc(172px + env(safe-area-inset-bottom, 0px)); }
+    #appScreen.banner-active .bottom-bar.show { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    .banner-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .banner-left .logo-mark { width: 46px; height: 46px; border-radius: 12px; }
+    .banner-tag { display: none; }
+    .banner-title { font-size: 16px; font-weight: 900; color: var(--text); line-height: 1.15; }
+    .banner-sub { font-size: 12px; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .banner-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .banner-install-btn { background: var(--action-blue); color: #fff; border: none; padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28); }
+    .banner-install-btn:active { background: var(--action-blue-dark); }
+    .banner-close-btn { background: #ffffff; border: 1.5px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 50%; font-size: 15px; font-weight: 900; cursor: pointer; }
 
     /* BOTTOM-UP INSTALL POP-UP SHEET */
     .install-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.42); z-index: 165; display: none; align-items: flex-end; justify-content: center; opacity: 0; transition: opacity 0.22s ease; }
@@ -115,7 +117,7 @@
     .dash-acc-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: border-color 0.15s; }
     .dash-acc-card:active { border-color: var(--action-blue); background: #f8fafc; }
     .dash-acc-left { min-width: 0; flex: 1; }
-    .dash-acc-name { font-size: 16px; font-weight: 900; color: var(--text); }
+    .dash-acc-name { font-size: 17px; font-weight: 900; color: var(--text); letter-spacing: 0.1px; }
     .dash-acc-sub { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 3px; }
     .dash-acc-right { text-align: right; flex-shrink: 0; }
     .dash-acc-bal-label { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
@@ -299,18 +301,18 @@
     </div>
   </div>
 
-  <!-- SINGLE PROFESSIONAL BOTTOM-UP INSTALL BANNER (Login + Dashboard) -->
+  <!-- LARGE, BOLD BOTTOM-UP INSTALL BANNER (Login + Dashboard) -->
   <div class="bottom-install-banner" id="bottomInstallBanner">
     <div class="banner-left">
-      <div class="logo-mark logo-sm" id="bannerLogo"></div>
+      <div class="logo-mark logo-lg" id="bannerLogo"></div>
       <div style="min-width:0;">
         <span class="banner-tag">App Drawer</span>
-        <div class="banner-title">Install CashTrack Notebook</div>
-        <div class="banner-sub">One-tap access & faster offline open</div>
+        <div class="banner-title">Install CashTrack</div>
+        <div class="banner-sub">Add to App Drawer</div>
       </div>
     </div>
     <div class="banner-actions">
-      <button type="button" class="banner-install-btn" id="bannerInstallBtn" onclick="openInstallPopup()">Install</button>
+      <button type="button" class="banner-install-btn" id="bannerInstallBtn" onclick="triggerAppInstall()">Install</button>
       <button type="button" class="banner-close-btn" onclick="dismissBottomInstallBanner()" aria-label="Close banner">x</button>
     </div>
   </div>
@@ -662,7 +664,27 @@
       pushNavState({ screen: "installPopup" });
     }
     function closeInstallPopup(syncHistory = true) { const backdrop = document.getElementById("installBackdrop"), wasOpen = backdrop.classList.contains("show"); backdrop.classList.remove("show"); if (wasOpen && syncHistory && !isHandlingPopState && window.history.state && window.history.state.screen === "installPopup") window.history.back(); }
-    async function triggerAppInstall() { if (isStandaloneApp()) { closeInstallPopup(); return; } if (!deferredInstallPrompt) { showToast("Use Chrome menu (⋮) → Install app"); closeInstallPopup(); return; } const btn = document.getElementById("installConfirmBtn"), bBtn = document.getElementById("bannerInstallBtn"); if (btn) { btn.disabled = true; btn.textContent = "Installing..."; } if (bBtn) { bBtn.disabled = true; bBtn.textContent = "..."; } deferredInstallPrompt.prompt(); const choice = await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; closeInstallPopup(); if (bBtn) { bBtn.disabled = false; bBtn.textContent = "Install"; } if (choice && choice.outcome === "accepted") { showToast("CashTrack installed to App Drawer"); updateDownloadButtonState(); } else showToast("Install cancelled"); }
+    async function triggerAppInstall() {
+      if (isStandaloneApp()) { closeInstallPopup(false); updateDownloadButtonState(); showToast("CashTrack already installed"); return; }
+      if (!deferredInstallPrompt) { showToast("Use Chrome menu (⋮) → Install app"); return; }
+      const btn = document.getElementById("installConfirmBtn"), bBtn = document.getElementById("bannerInstallBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Installing..."; }
+      if (bBtn) { bBtn.disabled = true; bBtn.textContent = "Installing..."; }
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      closeInstallPopup(false);
+      if (btn) { btn.disabled = false; btn.textContent = "Install App"; }
+      if (bBtn) { bBtn.disabled = false; bBtn.textContent = "Install"; }
+      if (choice && choice.outcome === "accepted") {
+        showToast("CashTrack installed to App Drawer");
+        updateDownloadButtonState();
+      } else {
+        deferredInstallPrompt = promptEvent;
+        showToast("Install cancelled");
+      }
+    }
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; updateDownloadButtonState(); });
     window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; updateDownloadButtonState(); showToast("CashTrack installed"); });
     function getPinBoxes(group) { return Array.from(document.querySelectorAll(`.pin-boxes[data-pin-group="${group}"] .pin-box`)); }
@@ -868,7 +890,7 @@
       let html = `
         <div class="dash-acc-card" onclick="openAccountDashboard('MAIN', 'My Earning & Expense')">
           <div class="dash-acc-left">
-            <div class="dash-acc-name">My Earning & Expense</div>
+            <div class="dash-acc-name"><b>My Earning &amp; Expense</b></div>
             <div class="dash-acc-sub">Personal Earning / Expense</div>
           </div>
           <div class="dash-acc-right">
@@ -885,7 +907,7 @@
         html += `
           <div class="dash-acc-card" onclick="openAccountDashboard('${acc.id}', '${safeName}')">
             <div class="dash-acc-left">
-              <div class="dash-acc-name">${acc.name}</div>
+              <div class="dash-acc-name"><b>${acc.name}</b></div>
               <div class="dash-acc-sub">Paid / Due Khata</div>
             </div>
             <div class="dash-acc-right">
@@ -1049,7 +1071,7 @@
       allEntries = newItems.concat(allEntries);
       lastDataSignature = buildDataSignature(accounts, allEntries);
       saveCache(currentUser.mobile, accounts, allEntries);
-      renderDashboardHome(); renderEntries(); closeModal(); showToast("Saved");
+      renderDashboardHome(); renderEntries(); closeModal(false); showToast("Saved");
 
       isSubmitting = true;
       postGas({ action: "add", mobile: currentUser.mobile, accountId, type, amount, date, category, note })
