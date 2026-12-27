@@ -46,21 +46,51 @@
     .download-btn.installed { background: var(--green-bg); border-color: #16a34a; color: var(--green); }
     .auth-heading { font-size: 22px; font-weight: 900; letter-spacing: -0.2px; line-height: 1.15; color: var(--text); }
     .auth-sub { font-size: 13px; color: var(--muted); margin-top: 3px; font-weight: 700; }
-    .auth-body { flex: 1 1 auto; min-height: 0; padding: 16px 16px 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; justify-content: flex-start; }
+
+    /* FRESH FULL-PAGE PIN TOPBAR */
+    .pin-page-topbar { display: none; align-items: center; gap: 11px; padding: 11px 14px; background: #ffffff; border-bottom: 1.5px solid var(--border-soft); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); flex-shrink: 0; }
+    .pin-page-topbar.show { display: flex; }
+    .pin-page-title-wrap { min-width: 0; flex: 1; }
+    .pin-page-title { font-size: 20px; font-weight: 900; color: var(--text); line-height: 1.15; }
+    .pin-page-sub { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+
+    .auth-body { flex: 1 1 auto; min-height: 0; padding: 16px 16px 12px; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; justify-content: flex-start; }
     .auth-step { display: none; }
-    .auth-step.active { display: block; }
-    .auth-meta { display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: var(--text); border: 1.5px solid var(--border-soft); padding: 5px 11px; border-radius: 99px; font-size: 13px; font-weight: 900; margin-bottom: 12px; }
+    .auth-step.active { display: flex; flex-direction: column; flex: 1 1 auto; }
+    .auth-meta { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9; color: var(--text); border: 1.5px solid var(--border-soft); padding: 5px 11px; border-radius: 99px; font-size: 13px; font-weight: 900; margin-bottom: 14px; }
     .verify-box { display: none; align-items: center; gap: 10px; margin-top: 10px; padding: 11px 12px; border-radius: 10px; background: #f8fafc; border: 1.5px solid var(--border-soft); color: var(--text); font-size: 14px; font-weight: 800; }
     .verify-box.show { display: flex; }
     .spinner { width: 20px; height: 20px; border: 3px solid var(--border-soft); border-top-color: var(--action-blue); border-radius: 50%; animation: spin 0.75s linear infinite; flex-shrink: 0; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .pin-row-wrap { display: flex; align-items: center; gap: 8px; }
-    .pin-boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; flex: 1; }
-    .pin-box { width: 100%; height: 50px; text-align: center; font-size: 22px; font-weight: 900; color: var(--text); background: #fff; border: 2px solid var(--border); border-radius: 10px; outline: none; scroll-margin-bottom: 80px; }
+    .pin-row-wrap { display: flex; align-items: center; gap: 10px; }
+    .pin-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex: 1; }
+    .pin-box { width: 100%; height: 54px; text-align: center; font-size: 24px; font-weight: 900; color: var(--text); background: #fff; border: 2px solid var(--border); border-radius: 11px; outline: none; scroll-margin-bottom: 80px; }
     .pin-box:focus { border-color: var(--action-blue); background: #eff6ff; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.16); }
-    .eye-btn { width: 46px; height: 50px; flex-shrink: 0; border: 2px solid var(--border); border-radius: 10px; background: #ffffff; color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .pin-box.err { border-color: #dc2626; background: #fef2f2; }
+    .eye-btn { width: 48px; height: 54px; flex-shrink: 0; border: 2px solid var(--border); border-radius: 11px; background: #ffffff; color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
     .eye-btn.active { border-color: var(--action-blue); background: #eff6ff; color: var(--action-blue); }
-    .pin-helper-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .pin-helper-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+
+    /* WRONG PIN RED CARD AT BOTTOM */
+    .wrong-pin-card { display: none; margin-top: auto; padding: 13px 14px; border-radius: 13px; background: #fef2f2; border: 2px solid #dc2626; box-shadow: 0 6px 16px rgba(220, 38, 38, 0.14); align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; animation: alertPopIn 0.2s ease; }
+    .wrong-pin-card.show { display: flex; }
+    .wrong-pin-left { min-width: 0; flex: 1; }
+    .wrong-pin-title { font-size: 15px; font-weight: 900; color: #b91c1c; line-height: 1.2; }
+    .wrong-pin-sub { font-size: 12px; font-weight: 800; color: #7f1d1d; margin-top: 3px; line-height: 1.3; }
+    .wrong-pin-btn { background: #dc2626; color: #ffffff; border: none; padding: 9px 13px; border-radius: 9px; font-size: 13px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+    .wrong-pin-btn:active { background: #b91c1c; }
+
+    /* CHANGE PIN WHATSAPP SUPPORT CARD */
+    .wa-support-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #f0fdf4; border: 1.5px solid #86efac; margin-bottom: 14px; cursor: pointer; }
+    .wa-support-card:active { background: #dcfce7; }
+    .wa-support-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .wa-icon-badge { width: 38px; height: 38px; border-radius: 10px; background: #15803d; color: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .wa-support-title { font-size: 15px; font-weight: 900; color: #14532d; line-height: 1.2; }
+    .wa-support-sub { font-size: 12px; font-weight: 700; color: #166534; margin-top: 2px; }
+    .wa-support-btn { background: #15803d; color: #ffffff; border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+    .pin-or-divider { display: flex; align-items: center; gap: 10px; margin: 2px 0 14px; font-size: 11px; font-weight: 900; color: #64748b; text-transform: uppercase; letter-spacing: 0.6px; }
+    .pin-or-divider::before, .pin-or-divider::after { content: ""; flex: 1; height: 1.5px; background: var(--border-soft); }
+
     .auth-footer { padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: #ffffff; border-top: 1.5px solid var(--border-soft); flex-shrink: 0; transition: padding-bottom 0.24s ease; }
     .auth-btn { width: 100%; padding: 13px; background: var(--action-blue); color: #fff; border: none; border-radius: 11px; font-size: 17px; font-weight: 900; cursor: pointer; letter-spacing: 0.2px; }
     .auth-btn.register { background: var(--green); }
@@ -221,7 +251,7 @@
     .modal-title.expense { color: var(--red); }
     .close-btn { background: #f1f5f9; border: 1.5px solid var(--border); width: 30px; height: 30px; border-radius: 50%; font-size: 16px; font-weight: 900; color: var(--text); cursor: pointer; }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .form-group { margin-bottom: 9px; }
+    .form-group { margin-bottom: 11px; }
     .form-group label { display: block; font-size: 12px; font-weight: 900; color: var(--muted); margin-bottom: 4px; }
     .form-control { width: 100%; padding: 10px 12px; border: 2px solid var(--border); border-radius: 10px; font-size: 16px; font-weight: 800; color: var(--text); outline: none; background: #fff; scroll-margin-bottom: 60px; }
     .form-control:focus { border-color: var(--action-blue); background: #eff6ff; }
@@ -317,7 +347,8 @@
 <body>
 
   <div id="authScreen">
-    <div class="auth-top">
+    <!-- STANDARD AUTH HEADER (MOBILE & NAME STEPS) -->
+    <div class="auth-top" id="authTopHeader">
       <div class="auth-brand-row">
         <div class="auth-brand-left">
           <div class="logo-mark logo-sm" id="authLogo"></div>
@@ -332,7 +363,19 @@
       <p class="auth-sub" id="authSub">Enter your 10-digit mobile number to continue</p>
     </div>
 
+    <!-- FRESH FULL-PAGE TOPBAR FOR PIN & CHANGE PIN PAGES -->
+    <div class="pin-page-topbar" id="pinPageTopbar">
+      <button type="button" class="pro-back-btn" onclick="goBackAuthStep()" aria-label="Back">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="pin-page-title-wrap">
+        <div class="pin-page-title" id="pinPageTitle">Enter PIN</div>
+        <div class="pin-page-sub" id="pinPageSub">Enter your 4-digit PIN to sign in</div>
+      </div>
+    </div>
+
     <div class="auth-body">
+      <!-- STEP 1: MOBILE -->
       <div class="auth-step active" id="stepMobile">
         <div class="form-group">
           <label for="authMobile">Mobile Number</label>
@@ -344,14 +387,13 @@
         </div>
       </div>
 
+      <!-- STEP 2: LOGIN 4-DIGIT PIN (FRESH FULL PAGE) -->
       <div class="auth-step" id="stepLoginPin">
         <div class="auth-meta" id="loginUserMeta">User • +91</div>
         <div class="form-group">
-          <label>6-Digit PIN</label>
+          <label>4-Digit PIN</label>
           <div class="pin-row-wrap">
             <div class="pin-boxes" data-pin-group="login">
-              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
-              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
@@ -362,11 +404,87 @@
             </button>
           </div>
           <div class="pin-helper-row">
-            <button type="button" class="link-btn wa" onclick="forgotPin()">Forgot PIN?</button>
+            <button type="button" class="link-btn wa" onclick="openChangePinPage()">Change / Forgot PIN?</button>
+          </div>
+        </div>
+
+        <!-- WRONG PIN RED CARD AT BOTTOM -->
+        <div class="wrong-pin-card" id="wrongPinCard" onclick="openChangePinPage()">
+          <div class="wrong-pin-left">
+            <div class="wrong-pin-title" id="wrongPinTitle">Incorrect PIN</div>
+            <div class="wrong-pin-sub">Galat PIN dala hai. PIN badalne ke liye tap karein</div>
+          </div>
+          <button type="button" class="wrong-pin-btn" onclick="event.stopPropagation(); openChangePinPage()">Change PIN</button>
+        </div>
+      </div>
+
+      <!-- STEP 2B: CHANGE PIN (FRESH FULL PAGE) -->
+      <div class="auth-step" id="stepChangePin">
+        <div class="auth-meta" id="changePinMeta">+91</div>
+
+        <!-- WHATSAPP SUPPORT OPTION -->
+        <div class="wa-support-card" onclick="forgotPin()">
+          <div class="wa-support-left">
+            <div class="wa-icon-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div class="wa-support-title">WhatsApp Support</div>
+              <div class="wa-support-sub">Old PIN bhool gaye? Support se reset karwayein</div>
+            </div>
+          </div>
+          <button type="button" class="wa-support-btn" onclick="event.stopPropagation(); forgotPin()">Chat</button>
+        </div>
+
+        <div class="pin-or-divider">OR CHANGE WITH OLD PIN</div>
+
+        <div class="form-group">
+          <label>Old PIN (4-Digit)</label>
+          <div class="pin-row-wrap">
+            <div class="pin-boxes" data-pin-group="oldPin">
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+            </div>
+            <button type="button" class="eye-btn" id="eyeOldPin" onclick="togglePinEye('oldPin')" aria-label="Show or hide Old PIN">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>New / Current PIN (4-Digit)</label>
+          <div class="pin-row-wrap">
+            <div class="pin-boxes" data-pin-group="newPin">
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+            </div>
+            <button type="button" class="eye-btn" id="eyeNewPin" onclick="togglePinEye('newPin')" aria-label="Show or hide New PIN">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm PIN (4-Digit)</label>
+          <div class="pin-row-wrap">
+            <div class="pin-boxes" data-pin-group="confirmNewPin">
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+            </div>
+            <button type="button" class="eye-btn" id="eyeConfirmNewPin" onclick="togglePinEye('confirmNewPin')" aria-label="Show or hide Confirm PIN">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
           </div>
         </div>
       </div>
 
+      <!-- STEP 3: REGISTER NAME -->
       <div class="auth-step" id="stepRegisterName">
         <div class="auth-meta" id="regNameMeta">Mobile: +91</div>
         <div class="form-group">
@@ -375,14 +493,13 @@
         </div>
       </div>
 
+      <!-- STEP 4: SET 4-DIGIT PIN (FRESH FULL PAGE) -->
       <div class="auth-step" id="stepSetPin">
         <div class="auth-meta" id="setPinMeta">New Account</div>
         <div class="form-group">
-          <label>Set 6-Digit PIN</label>
+          <label>Set 4-Digit PIN</label>
           <div class="pin-row-wrap">
             <div class="pin-boxes" data-pin-group="set">
-              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
-              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
@@ -395,14 +512,13 @@
         </div>
       </div>
 
+      <!-- STEP 5: CONFIRM 4-DIGIT PIN (FRESH FULL PAGE) -->
       <div class="auth-step" id="stepConfirmPin">
         <div class="auth-meta" id="confirmPinMeta">Confirm PIN</div>
         <div class="form-group">
-          <label>Confirm 6-Digit PIN</label>
+          <label>Confirm 4-Digit PIN</label>
           <div class="pin-row-wrap">
             <div class="pin-boxes" data-pin-group="confirm">
-              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
-              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
@@ -586,18 +702,16 @@
     </div>
   </div>
 
-  <!-- DELETE PIN MODAL (CashTrack Accounts / Entries) -->
+  <!-- DELETE PIN MODAL (CashTrack Accounts / Entries - 4-DIGIT PIN) -->
   <div class="modal-overlay" id="deletePinModal" onclick="if(event.target === this) closeDeletePinModal()">
     <div class="modal-box">
       <div class="modal-head"><div class="modal-title expense" id="deletePinTitle">Verify PIN to Delete</div><button class="close-btn" onclick="closeDeletePinModal()">x</button></div>
-      <p style="font-size:13px; color:var(--muted); font-weight:700; margin-bottom:10px;" id="deletePinTargetText">Enter your 6-digit PIN to delete.</p>
+      <p style="font-size:13px; color:var(--muted); font-weight:700; margin-bottom:10px;" id="deletePinTargetText">Enter your 4-digit PIN to delete.</p>
       <form onsubmit="confirmDeleteWithPin(event)">
         <div class="form-group">
-          <label>6-Digit PIN</label>
+          <label>4-Digit PIN</label>
           <div class="pin-row-wrap">
             <div class="pin-boxes" data-pin-group="deletePin">
-              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
-              <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
@@ -705,7 +819,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxAufXuoKr-HdiLz_Mq8sOvXBJY57wkQcx_ymLY1gcDB1JhWW_Lw6PsCuJlL9d9jWD0/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwrAxeSM-A89-uA-bZEnscRmWfoKIIAUEYyb22PBufjxg-hZ5GFXHw0oFE2MvveraON/exec";
 
     const USER_KEY = "cashtrack_user_v1";
     const BANNER_DISMISSED_KEY = "cashtrack_banner_dismissed_v1";
@@ -716,13 +830,13 @@
     const DUE_CATS = ["Milk / Daily", "Fish", "Chicken", "Shop / Grocery", "Credit / Bill", "Other Due"];
     const AUTO_REFRESH_MS = 12000;
 
-    let currentUser = null, authStep = "stepMobile", tempMobile = "", tempName = "", tempPin = "", supportWA = "918873903209";
+    let currentUser = null, authStep = "stepMobile", tempMobile = "", tempName = "", tempPin = "", loginMetaCache = "", supportWA = "918873903209";
     let accounts = [], activeAccountId = "MAIN", activeAccountName = "My Earning & Expense", currentAppView = "home";
     let pendingDeleteMode = "", pendingDeleteTargetId = "";
     let allEntries = [], currentType = "Expense", isSubmitting = false, isAuthBusy = false, isHandlingPopState = false, suppressNextPopState = false, backExitArmed = false;
     let deferredInstallPrompt = null, autoRefreshTimer = null, isSilentSyncing = false, lastDataSignature = "", hasInitialDataLoaded = false, manifestBlobUrl = "", swBlobUrl = "", installPopupTimer = null;
     const pendingServerSaves = new Map();
-    const pinVisibleState = { login: false, set: false, confirm: false, deletePin: false };
+    const pinVisibleState = { login: false, set: false, confirm: false, deletePin: false, oldPin: false, newPin: false, confirmNewPin: false };
     let customAlertCallback = null;
 
     // EMI State
@@ -926,12 +1040,59 @@
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; updateDownloadButtonState(); });
     window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; updateDownloadButtonState(); showToast("CashTrack installed"); });
 
-    /* PIN & VIEWPORT */
+    /* 4-DIGIT PIN & VIEWPORT */
     function getPinBoxes(group) { return Array.from(document.querySelectorAll(`.pin-boxes[data-pin-group="${group}"] .pin-box`)); }
     function getPinValue(group) { return getPinBoxes(group).map(b => b.value.replace(/\D/g, "")).join(""); }
-    function clearPinGroup(group) { pinVisibleState[group] = false; const eyeBtn = document.getElementById("eye" + group.charAt(0).toUpperCase() + group.slice(1)); if (eyeBtn) eyeBtn.classList.remove("active"); getPinBoxes(group).forEach(b => { b.type = "password"; b.value = ""; }); }
-    function togglePinEye(group) { pinVisibleState[group] = !pinVisibleState[group]; const show = pinVisibleState[group]; const eyeBtn = document.getElementById("eye" + group.charAt(0).toUpperCase() + group.slice(1)); if (eyeBtn) eyeBtn.classList.toggle("active", show); getPinBoxes(group).forEach(b => { b.type = show ? "text" : "password"; }); }
-    function setupPinInputs() { document.querySelectorAll(".pin-boxes").forEach(groupEl => { const boxes = Array.from(groupEl.querySelectorAll(".pin-box")); boxes.forEach((box, idx) => { box.addEventListener("focus", () => keepInputVisible(box)); box.addEventListener("input", () => { const digits = box.value.replace(/\D/g, ""); if (digits.length > 1) { digits.slice(0, 6 - idx).split("").forEach((ch, offset) => { if (boxes[idx + offset]) boxes[idx + offset].value = ch; }); boxes[Math.min(idx + digits.length, boxes.length - 1)].focus(); return; } box.value = digits; if (digits && idx < boxes.length - 1) boxes[idx + 1].focus(); }); box.addEventListener("keydown", (e) => { if (e.key === "Backspace" && !box.value && idx > 0) { boxes[idx - 1].value = ""; boxes[idx - 1].focus(); } }); box.addEventListener("paste", (e) => { e.preventDefault(); const text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6); if (!text) return; text.split("").forEach((ch, i) => { if (boxes[i]) boxes[i].value = ch; }); const focusIdx = Math.min(text.length, boxes.length) - 1; if (focusIdx >= 0) boxes[focusIdx].focus(); }); }); }); }
+    function clearPinGroup(group) {
+      pinVisibleState[group] = false;
+      const eyeBtn = document.getElementById("eye" + group.charAt(0).toUpperCase() + group.slice(1));
+      if (eyeBtn) eyeBtn.classList.remove("active");
+      getPinBoxes(group).forEach(b => { b.type = "password"; b.value = ""; b.classList.remove("err"); });
+    }
+    function setPinGroupError(group, isErr) {
+      getPinBoxes(group).forEach(b => b.classList.toggle("err", !!isErr));
+    }
+    function togglePinEye(group) {
+      pinVisibleState[group] = !pinVisibleState[group];
+      const show = pinVisibleState[group];
+      const eyeBtn = document.getElementById("eye" + group.charAt(0).toUpperCase() + group.slice(1));
+      if (eyeBtn) eyeBtn.classList.toggle("active", show);
+      getPinBoxes(group).forEach(b => { b.type = show ? "text" : "password"; });
+    }
+    function setupPinInputs() {
+      document.querySelectorAll(".pin-boxes").forEach(groupEl => {
+        const groupName = groupEl.getAttribute("data-pin-group") || "";
+        const boxes = Array.from(groupEl.querySelectorAll(".pin-box"));
+        boxes.forEach((box, idx) => {
+          box.addEventListener("focus", () => keepInputVisible(box));
+          box.addEventListener("input", () => {
+            if (groupName === "login") setPinGroupError("login", false);
+            const digits = box.value.replace(/\D/g, "");
+            if (digits.length > 1) {
+              digits.slice(0, 4 - idx).split("").forEach((ch, offset) => { if (boxes[idx + offset]) boxes[idx + offset].value = ch; });
+              boxes[Math.min(idx + digits.length, boxes.length - 1)].focus();
+              return;
+            }
+            box.value = digits;
+            if (digits && idx < boxes.length - 1) boxes[idx + 1].focus();
+          });
+          box.addEventListener("keydown", (e) => {
+            if (e.key === "Backspace" && !box.value && idx > 0) {
+              boxes[idx - 1].value = "";
+              boxes[idx - 1].focus();
+            }
+          });
+          box.addEventListener("paste", (e) => {
+            e.preventDefault();
+            const text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 4);
+            if (!text) return;
+            text.split("").forEach((ch, i) => { if (boxes[i]) boxes[i].value = ch; });
+            const focusIdx = Math.min(text.length, boxes.length) - 1;
+            if (focusIdx >= 0) boxes[focusIdx].focus();
+          });
+        });
+      });
+    }
     function syncViewportHeight() { const vv = window.visualViewport; if (vv) { document.documentElement.style.setProperty("--vh-height", `${Math.round(vv.height)}px`); document.documentElement.style.setProperty("--vv-top", `${Math.max(0, Math.round(vv.offsetTop))}px`); } else { document.documentElement.style.setProperty("--vh-height", `${window.innerHeight}px`); document.documentElement.style.setProperty("--vv-top", "0px"); } }
     function keepInputVisible(el) { if (!el) return; setTimeout(() => { try { el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }, 160); }
     function pushNavState(stateObj) { if (isHandlingPopState) return; try { window.history.pushState(stateObj, "", window.location.href); } catch (e) {} }
@@ -946,7 +1107,7 @@
     function showDetailSkeleton() {
       const listEl = document.getElementById("entryList");
       if (!listEl) return;
-      listEl.innerHTML = Array(4).fill(0).map(() => `<div class="skel-entry"><div class="skel-left"><div class="shimmer skel-line" style="width:55%;"></div><div class="shimmer skel-line sm" style="width:38%;"></div><div class="shimmer skel-line sm" style="width:45%;"></div></div><div class="skel-right"><div class="shimmer skel-line lg" style="width:72%;"></div><div class="shimmer skel-line sm" style="width:48%;"></div></div></div>`).join("");
+      listEl.innerHTML = Array(4).fill(0).map(() => `<div class="skel-entry"><div class="skel-left"><div class="shimmer skel-line" style="width:55%;"></div><div class="shimmer skel-line sm" style="width:38%;"></div><div class="shimmer skel-line sm" style="width:45%;"></div></div><div class="shimmer skel-line lg" style="width:72px;"></div></div>`).join("");
     }
     function showEmiSkeleton() {
       const listEl = document.getElementById("emiLoanList");
@@ -978,18 +1139,120 @@
       return { label: "Net Dues", text: formatRupee(Math.abs(val)), cls: "neg" };
     }
 
-    /* AUTH */
-    function renderAuthStep(stepId, metaText, pushHistory = true) {
-      authStep = stepId; document.querySelectorAll(".auth-step").forEach(el => el.classList.remove("active")); document.getElementById(stepId).classList.add("active"); document.getElementById("verifyBox").classList.remove("show"); document.querySelector(".auth-body").scrollTop = 0; refreshInstallBannerVisibility();
-      const heading = document.getElementById("authHeading"), sub = document.getElementById("authSub"), btn = document.getElementById("authActionBtn");
-      btn.className = "auth-btn"; btn.disabled = false;
-      if (stepId === "stepMobile") { heading.textContent = "Mobile Number"; sub.textContent = "Enter your 10-digit mobile number to continue"; btn.textContent = "Next"; if (pushHistory) pushNavState({ screen: "auth", step: "stepMobile" }); const inp = document.getElementById("authMobile"); setTimeout(() => { inp.focus(); keepInputVisible(inp); }, 100); }
-      else if (stepId === "stepLoginPin") { heading.textContent = "Enter PIN"; sub.textContent = "Enter your 6-digit PIN to sign in"; document.getElementById("loginUserMeta").textContent = metaText || `+91 ${tempMobile}`; btn.textContent = "Login"; if (pushHistory) pushNavState({ screen: "auth", step: "stepLoginPin", meta: metaText || `+91 ${tempMobile}` }); const firstBox = getPinBoxes("login")[0]; if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100); }
-      else if (stepId === "stepRegisterName") { heading.textContent = "Your Name"; sub.textContent = "Account not found. Enter your name to register"; document.getElementById("regNameMeta").textContent = `Mobile: +91 ${tempMobile}`; btn.textContent = "Next"; if (pushHistory) pushNavState({ screen: "auth", step: "stepRegisterName" }); const inp = document.getElementById("regName"); setTimeout(() => { inp.focus(); keepInputVisible(inp); }, 100); }
-      else if (stepId === "stepSetPin") { heading.textContent = "Set PIN"; sub.textContent = "Create a 6-digit security PIN"; document.getElementById("setPinMeta").textContent = `${tempName} • +91 ${tempMobile}`; btn.textContent = "Next"; if (pushHistory) pushNavState({ screen: "auth", step: "stepSetPin" }); const firstBox = getPinBoxes("set")[0]; if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100); }
-      else if (stepId === "stepConfirmPin") { heading.textContent = "Confirm PIN"; sub.textContent = "Re-enter the same 6-digit PIN"; document.getElementById("confirmPinMeta").textContent = `${tempName} • +91 ${tempMobile}`; btn.textContent = "Register"; btn.classList.add("register"); if (pushHistory) pushNavState({ screen: "auth", step: "stepConfirmPin" }); const firstBox = getPinBoxes("confirm")[0]; if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100); }
+    /* AUTH & FRESH FULL-PAGE PIN NAVIGATION */
+    function isFullPagePinStep(stepId) {
+      return stepId === "stepLoginPin" || stepId === "stepSetPin" || stepId === "stepConfirmPin" || stepId === "stepChangePin";
     }
-    function forgotPin() { window.open(`https://wa.me/${supportWA}?text=${encodeURIComponent(`Hello CashTrack Support, I forgot my 6-digit PIN. My registered mobile number is ${tempMobile}. Please help me reset my PIN.`)}`, "_blank"); }
+
+    function goBackAuthStep() {
+      if (authStep === "stepChangePin") {
+        renderAuthStep("stepLoginPin", loginMetaCache || `+91 ${tempMobile}`, false);
+      } else if (authStep === "stepConfirmPin") {
+        renderAuthStep("stepSetPin", "", false);
+      } else if (authStep === "stepSetPin") {
+        renderAuthStep("stepRegisterName", "", false);
+      } else {
+        renderAuthStep("stepMobile", "", false);
+      }
+    }
+
+    function openChangePinPage() {
+      clearPinGroup("oldPin");
+      clearPinGroup("newPin");
+      clearPinGroup("confirmNewPin");
+      renderAuthStep("stepChangePin", loginMetaCache || `+91 ${tempMobile}`, true);
+    }
+
+    function renderAuthStep(stepId, metaText, pushHistory = true) {
+      authStep = stepId;
+      document.querySelectorAll(".auth-step").forEach(el => el.classList.remove("active"));
+      document.getElementById(stepId).classList.add("active");
+      document.getElementById("verifyBox").classList.remove("show");
+      document.querySelector(".auth-body").scrollTop = 0;
+
+      const authTopHeader = document.getElementById("authTopHeader");
+      const pinPageTopbar = document.getElementById("pinPageTopbar");
+      const pinPageTitle = document.getElementById("pinPageTitle");
+      const pinPageSub = document.getElementById("pinPageSub");
+      const heading = document.getElementById("authHeading");
+      const sub = document.getElementById("authSub");
+      const btn = document.getElementById("authActionBtn");
+      const wrongCard = document.getElementById("wrongPinCard");
+
+      if (isFullPagePinStep(stepId)) {
+        authTopHeader.style.display = "none";
+        pinPageTopbar.classList.add("show");
+      } else {
+        authTopHeader.style.display = "block";
+        pinPageTopbar.classList.remove("show");
+      }
+
+      refreshInstallBannerVisibility();
+      btn.className = "auth-btn";
+      btn.disabled = false;
+
+      if (stepId === "stepMobile") {
+        if (wrongCard) wrongCard.classList.remove("show");
+        heading.textContent = "Mobile Number";
+        sub.textContent = "Enter your 10-digit mobile number to continue";
+        btn.textContent = "Next";
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepMobile" });
+        const inp = document.getElementById("authMobile");
+        setTimeout(() => { inp.focus(); keepInputVisible(inp); }, 100);
+      } else if (stepId === "stepLoginPin") {
+        if (metaText) loginMetaCache = metaText;
+        const resolvedMeta = metaText || loginMetaCache || `+91 ${tempMobile}`;
+        if (wrongCard) wrongCard.classList.remove("show");
+        setPinGroupError("login", false);
+        pinPageTitle.textContent = "Enter 4-Digit PIN";
+        pinPageSub.textContent = "Enter your 4-digit security PIN to sign in";
+        document.getElementById("loginUserMeta").textContent = resolvedMeta;
+        btn.textContent = "Login";
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepLoginPin", meta: resolvedMeta });
+        const firstBox = getPinBoxes("login")[0];
+        if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100);
+      } else if (stepId === "stepChangePin") {
+        const resolvedMeta = metaText || loginMetaCache || `+91 ${tempMobile}`;
+        pinPageTitle.textContent = "Change PIN";
+        pinPageSub.textContent = "Use WhatsApp Support or change with Old PIN";
+        document.getElementById("changePinMeta").textContent = resolvedMeta;
+        btn.textContent = "Update PIN";
+        btn.classList.add("register");
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepChangePin", meta: resolvedMeta });
+        const firstBox = getPinBoxes("oldPin")[0];
+        if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100);
+      } else if (stepId === "stepRegisterName") {
+        heading.textContent = "Your Name";
+        sub.textContent = "Account not found. Enter your name to register";
+        document.getElementById("regNameMeta").textContent = `Mobile: +91 ${tempMobile}`;
+        btn.textContent = "Next";
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepRegisterName" });
+        const inp = document.getElementById("regName");
+        setTimeout(() => { inp.focus(); keepInputVisible(inp); }, 100);
+      } else if (stepId === "stepSetPin") {
+        pinPageTitle.textContent = "Set 4-Digit PIN";
+        pinPageSub.textContent = "Create a 4-digit security PIN";
+        document.getElementById("setPinMeta").textContent = `${tempName} • +91 ${tempMobile}`;
+        btn.textContent = "Next";
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepSetPin" });
+        const firstBox = getPinBoxes("set")[0];
+        if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100);
+      } else if (stepId === "stepConfirmPin") {
+        pinPageTitle.textContent = "Confirm PIN";
+        pinPageSub.textContent = "Re-enter the same 4-digit PIN";
+        document.getElementById("confirmPinMeta").textContent = `${tempName} • +91 ${tempMobile}`;
+        btn.textContent = "Register";
+        btn.classList.add("register");
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepConfirmPin" });
+        const firstBox = getPinBoxes("confirm")[0];
+        if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100);
+      }
+    }
+
+    function forgotPin() {
+      window.open(`https://wa.me/${supportWA}?text=${encodeURIComponent(`Hello CashTrack Support, I forgot my 4-digit PIN. My registered mobile number is ${tempMobile}. Please help me reset my PIN.`)}`, "_blank");
+    }
+
     async function handleAuthAction() {
       if (isAuthBusy) return;
       if (authStep === "stepMobile") {
@@ -997,21 +1260,129 @@
         if (mob.length !== 10) { showAlertModal({ title: "Invalid Mobile", message: "Please enter a valid 10-digit mobile number.", type: "info" }); return; }
         isAuthBusy = true; tempMobile = mob;
         const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Verifying..."; document.getElementById("verifyBox").classList.add("show");
-        try { const json = await postGas({ action: "checkMobile", mobile: mob }); if (json.status === "ok") { if (json.supportWhatsApp) supportWA = json.supportWhatsApp; if (json.registered) { clearPinGroup("login"); renderAuthStep("stepLoginPin", `${json.name} • +91 ${mob}`); } else { document.getElementById("regName").value = ""; clearPinGroup("set"); clearPinGroup("confirm"); renderAuthStep("stepRegisterName"); } } else { showAlertModal({ title: "Verification Failed", message: json.message || "Unable to verify mobile number.", type: "info" }); renderAuthStep("stepMobile", "", false); } } catch (err) { showAlertModal({ title: "Network Error", message: "Please check your internet connection and try again.", type: "info" }); renderAuthStep("stepMobile", "", false); } finally { isAuthBusy = false; btn.disabled = false; }
+        try {
+          const json = await postGas({ action: "checkMobile", mobile: mob });
+          if (json.status === "ok") {
+            if (json.supportWhatsApp) supportWA = json.supportWhatsApp;
+            if (json.registered) {
+              clearPinGroup("login");
+              renderAuthStep("stepLoginPin", `${json.name} • +91 ${mob}`);
+            } else {
+              document.getElementById("regName").value = "";
+              clearPinGroup("set");
+              clearPinGroup("confirm");
+              renderAuthStep("stepRegisterName");
+            }
+          } else {
+            showAlertModal({ title: "Verification Failed", message: json.message || "Unable to verify mobile number.", type: "info" });
+            renderAuthStep("stepMobile", "", false);
+          }
+        } catch (err) {
+          showAlertModal({ title: "Network Error", message: "Please check your internet connection and try again.", type: "info" });
+          renderAuthStep("stepMobile", "", false);
+        } finally {
+          isAuthBusy = false; btn.disabled = false;
+        }
         return;
       }
+
       if (authStep === "stepLoginPin") {
-        const pin = getPinValue("login"); if (pin.length !== 6) { showAlertModal({ title: "Incomplete PIN", message: "Please enter your 6-digit PIN.", type: "info" }); return; }
-        isAuthBusy = true; const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Logging in...";
-        try { const json = await postGas({ action: "login", mobile: tempMobile, pin }); if (json.status === "ok") { currentUser = json.user; localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); showToast("Login successful"); showApp(); } else showAlertModal({ title: "Login Failed", message: json.message || "Incorrect PIN. Please try again.", type: "danger" }); } catch (err) { showAlertModal({ title: "Network Error", message: "Unable to connect. Please try again.", type: "info" }); } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = "Login"; }
+        const pin = getPinValue("login");
+        if (pin.length !== 4) { showToast("Please enter your 4-digit PIN"); return; }
+        isAuthBusy = true;
+        const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Logging in...";
+        try {
+          const json = await postGas({ action: "login", mobile: tempMobile, pin });
+          if (json.status === "ok") {
+            document.getElementById("wrongPinCard").classList.remove("show");
+            currentUser = json.user;
+            localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+            showToast("Login successful");
+            showApp();
+          } else {
+            clearPinGroup("login");
+            setPinGroupError("login", true);
+            const titleEl = document.getElementById("wrongPinTitle");
+            if (titleEl) titleEl.textContent = json.message || "Incorrect PIN";
+            document.getElementById("wrongPinCard").classList.add("show");
+            showToast("Incorrect PIN");
+            const firstBox = getPinBoxes("login")[0];
+            if (firstBox) setTimeout(() => firstBox.focus(), 80);
+          }
+        } catch (err) {
+          showAlertModal({ title: "Network Error", message: "Unable to connect. Please try again.", type: "info" });
+        } finally {
+          isAuthBusy = false; btn.disabled = false; btn.textContent = "Login";
+        }
         return;
       }
-      if (authStep === "stepRegisterName") { const name = document.getElementById("regName").value.trim(); if (!name) { showAlertModal({ title: "Name Required", message: "Please enter your full name to continue.", type: "info" }); return; } tempName = name; renderAuthStep("stepSetPin"); return; }
-      if (authStep === "stepSetPin") { const pin = getPinValue("set"); if (pin.length !== 6) { showAlertModal({ title: "Set 6-Digit PIN", message: "Please enter a 6-digit security PIN.", type: "info" }); return; } tempPin = pin; clearPinGroup("confirm"); renderAuthStep("stepConfirmPin"); return; }
+
+      if (authStep === "stepChangePin") {
+        const oldPin = getPinValue("oldPin");
+        const newPin = getPinValue("newPin");
+        const confirmNewPin = getPinValue("confirmNewPin");
+        if (oldPin.length !== 4) { showAlertModal({ title: "Old PIN Required", message: "Please enter your 4-digit Old PIN.", type: "info" }); return; }
+        if (newPin.length !== 4) { showAlertModal({ title: "New PIN Required", message: "Please enter a 4-digit New PIN.", type: "info" }); return; }
+        if (confirmNewPin !== newPin) { showAlertModal({ title: "PIN Mismatch", message: "New PIN and Confirm PIN do not match.", type: "danger" }); return; }
+        isAuthBusy = true;
+        const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Updating PIN...";
+        try {
+          const json = await postGas({ action: "changePin", mobile: tempMobile, oldPin, newPin });
+          if (json.status === "ok") {
+            clearPinGroup("oldPin");
+            clearPinGroup("newPin");
+            clearPinGroup("confirmNewPin");
+            clearPinGroup("login");
+            showToast("PIN changed successfully");
+            renderAuthStep("stepLoginPin", loginMetaCache || `+91 ${tempMobile}`, false);
+          } else {
+            showAlertModal({ title: "Change PIN Failed", message: json.message || "Old PIN is incorrect.", type: "danger" });
+          }
+        } catch (err) {
+          showAlertModal({ title: "Network Error", message: "Unable to update PIN. Please try again.", type: "info" });
+        } finally {
+          isAuthBusy = false; btn.disabled = false; btn.textContent = "Update PIN";
+        }
+        return;
+      }
+
+      if (authStep === "stepRegisterName") {
+        const name = document.getElementById("regName").value.trim();
+        if (!name) { showAlertModal({ title: "Name Required", message: "Please enter your full name to continue.", type: "info" }); return; }
+        tempName = name;
+        renderAuthStep("stepSetPin");
+        return;
+      }
+
+      if (authStep === "stepSetPin") {
+        const pin = getPinValue("set");
+        if (pin.length !== 4) { showAlertModal({ title: "Set 4-Digit PIN", message: "Please enter a 4-digit security PIN.", type: "info" }); return; }
+        tempPin = pin;
+        clearPinGroup("confirm");
+        renderAuthStep("stepConfirmPin");
+        return;
+      }
+
       if (authStep === "stepConfirmPin") {
-        const cPin = getPinValue("confirm"); if (cPin !== tempPin) { showAlertModal({ title: "PIN Mismatch", message: "Both PINs do not match. Please re-enter.", type: "danger" }); return; }
-        isAuthBusy = true; const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Registering...";
-        try { const json = await postGas({ action: "register", mobile: tempMobile, name: tempName, pin: tempPin }); if (json.status === "ok") { currentUser = json.user; localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); showToast("Account created"); showApp(); } else showAlertModal({ title: "Registration Failed", message: json.message || "Unable to create account.", type: "danger" }); } catch (err) { showAlertModal({ title: "Network Error", message: "Unable to connect. Please try again.", type: "info" }); } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = "Register"; }
+        const cPin = getPinValue("confirm");
+        if (cPin !== tempPin) { showAlertModal({ title: "PIN Mismatch", message: "Both PINs do not match. Please re-enter.", type: "danger" }); return; }
+        isAuthBusy = true;
+        const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Registering...";
+        try {
+          const json = await postGas({ action: "register", mobile: tempMobile, name: tempName, pin: tempPin });
+          if (json.status === "ok") {
+            currentUser = json.user;
+            localStorage.setItem(USER_KEY, JSON.stringify(currentUser));
+            showToast("Account created");
+            showApp();
+          } else {
+            showAlertModal({ title: "Registration Failed", message: json.message || "Unable to create account.", type: "danger" });
+          }
+        } catch (err) {
+          showAlertModal({ title: "Network Error", message: "Unable to connect. Please try again.", type: "info" });
+        } finally {
+          isAuthBusy = false; btn.disabled = false; btn.textContent = "Register";
+        }
       }
     }
 
@@ -1039,7 +1410,10 @@
         isHandlingPopState = false; return;
       }
       if (state && state.screen === "auth" && state.step) renderAuthStep(state.step, state.meta || "", false);
-      else { if (authStep !== "stepMobile") renderAuthStep("stepMobile", "", false); else if (!backExitArmed) { backExitArmed = true; pushNavState({ screen: "auth", step: "stepMobile" }); showToast("Press back again to exit"); setTimeout(() => { backExitArmed = false; }, 2200); } }
+      else {
+        if (authStep !== "stepMobile") goBackAuthStep();
+        else if (!backExitArmed) { backExitArmed = true; pushNavState({ screen: "auth", step: "stepMobile" }); showToast("Press back again to exit"); setTimeout(() => { backExitArmed = false; }, 2200); }
+      }
       isHandlingPopState = false;
     });
 
@@ -1197,7 +1571,7 @@
             <div class="dash-acc-right">
               <div class="dash-acc-bal-label">${meta.label}</div>
               <div class="dash-acc-bal ${meta.cls}">${meta.text}</div>
-              <button type="button" class="del-btn" style="margin-top:6px;" onclick="event.stopPropagation(); openDeletePinModal('account', '${acc.id}', 'Enter your 6-digit PIN to delete &quot;${safeNameAttr}&quot;.')">Delete</button>
+              <button type="button" class="del-btn" style="margin-top:6px;" onclick="event.stopPropagation(); openDeletePinModal('account', '${acc.id}', 'Enter your 4-digit PIN to delete &quot;${safeNameAttr}&quot;.')">Delete</button>
             </div>
           </div>
         `;
@@ -1229,7 +1603,17 @@
       if (wasOpen && syncHistory) popModalHistorySafely("accountsModal");
     }
 
-    function openDeletePinModal(mode, targetId, labelText) { pendingDeleteMode = mode; pendingDeleteTargetId = targetId; document.getElementById("deletePinTitle").textContent = mode === "account" ? "Verify PIN to Delete Account" : "Verify PIN to Delete Entry"; document.getElementById("deletePinTargetText").textContent = labelText || "Enter your 6-digit PIN to delete."; clearPinGroup("deletePin"); document.getElementById("deletePinModal").classList.add("show"); pushNavState({ screen: "deletePinModal" }); const firstBox = getPinBoxes("deletePin")[0]; if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 120); }
+    function openDeletePinModal(mode, targetId, labelText) {
+      pendingDeleteMode = mode;
+      pendingDeleteTargetId = targetId;
+      document.getElementById("deletePinTitle").textContent = mode === "account" ? "Verify PIN to Delete Account" : "Verify PIN to Delete Entry";
+      document.getElementById("deletePinTargetText").textContent = labelText || "Enter your 4-digit PIN to delete.";
+      clearPinGroup("deletePin");
+      document.getElementById("deletePinModal").classList.add("show");
+      pushNavState({ screen: "deletePinModal" });
+      const firstBox = getPinBoxes("deletePin")[0];
+      if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 120);
+    }
     function closeDeletePinModal(syncHistory = true) {
       const wasOpen = document.getElementById("deletePinModal").classList.contains("show");
       document.getElementById("deletePinModal").classList.remove("show");
@@ -1261,7 +1645,7 @@
 
     async function confirmDeleteWithPin(e) {
       e.preventDefault(); if (!currentUser || !pendingDeleteTargetId || !pendingDeleteMode) return;
-      const pin = getPinValue("deletePin"); if (pin.length !== 6) { showToast("Please enter your 6-digit PIN"); return; }
+      const pin = getPinValue("deletePin"); if (pin.length !== 4) { showToast("Please enter your 4-digit PIN"); return; }
       const btn = document.getElementById("confirmDeletePinBtn"); btn.disabled = true; btn.textContent = "Verifying...";
       const mode = pendingDeleteMode, targetId = pendingDeleteTargetId;
       try {
@@ -1412,7 +1796,7 @@
         .finally(() => { isSubmitting = pendingServerSaves.size > 0; });
     }
 
-    function deleteEntry(id) { openDeletePinModal("entry", id, "Enter your 6-digit PIN to delete this entry."); }
+    function deleteEntry(id) { openDeletePinModal("entry", id, "Enter your 4-digit PIN to delete this entry."); }
 
     function renderEntries() {
       const from = document.getElementById("fromDate").value, to = document.getElementById("toDate").value;
