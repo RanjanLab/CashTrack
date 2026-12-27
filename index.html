@@ -150,6 +150,17 @@
     .h-icon-btn.logout { background: #fee2e2; border: 1.5px solid #fca5a5; color: #dc2626; }
     .h-icon-btn.logout:active { background: #fecaca; }
 
+    /* SHARE WITH FRIENDS BANNER */
+    .share-banner { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 58%, #2563eb 100%); color: #ffffff; border-radius: 15px; padding: 13px 14px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 11px; box-shadow: 0 6px 18px rgba(29, 78, 216, 0.24); border: 1.5px solid #1e40af; cursor: pointer; transition: transform 0.12s ease; }
+    .share-banner:active { transform: scale(0.985); }
+    .share-banner-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
+    .share-banner-icon { width: 40px; height: 40px; border-radius: 11px; background: rgba(255, 255, 255, 0.18); border: 1.5px solid rgba(255, 255, 255, 0.32); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #ffffff; }
+    .share-banner-text { min-width: 0; }
+    .share-banner-title { font-size: 15px; font-weight: 900; color: #ffffff; line-height: 1.2; }
+    .share-banner-sub { font-size: 12px; font-weight: 700; color: #dbeafe; margin-top: 2px; line-height: 1.25; }
+    .share-banner-btn { background: #ffffff; color: #1d4ed8; border: none; padding: 8px 13px; border-radius: 9px; font-size: 13px; font-weight: 900; display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; cursor: pointer; box-shadow: 0 3px 8px rgba(15, 23, 42, 0.14); }
+    .share-banner-btn:active { background: #eff6ff; }
+
     /* FRESH FULL-PAGE STICKY TOPBAR (FOR ACCOUNT / EMI PAGES) */
     .page-topbar { position: sticky; top: 0; z-index: 55; background: #ffffff; border-bottom: 1.5px solid var(--border-soft); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
     .page-topbar-left { display: flex; align-items: center; gap: 11px; min-width: 0; flex: 1; }
@@ -592,9 +603,26 @@
       </div>
     </header>
 
-    <!-- HOME DASHBOARD: Clickable Account Cards + My EMIs -->
+    <!-- HOME DASHBOARD: Share Banner + Clickable Account Cards + My EMIs -->
     <div id="dashboardHomeView">
       <main class="container">
+        <!-- SHARE WITH FRIENDS BANNER -->
+        <div class="share-banner" onclick="shareCashTrackApp()">
+          <div class="share-banner-left">
+            <div class="share-banner-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
+            <div class="share-banner-text">
+              <div class="share-banner-title">Share CashTrack with Friends</div>
+              <div class="share-banner-sub">Live Hisab-Kitab, Expense, Khata &amp; Loan EMI in one place</div>
+            </div>
+          </div>
+          <button type="button" class="share-banner-btn" onclick="event.stopPropagation(); shareCashTrackApp()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            <span>Share</span>
+          </button>
+        </div>
+
         <div class="dash-head">
           <span class="dash-title">Accounts</span>
           <button type="button" class="dash-add-btn" onclick="openAddAccountModal()">+ Add New</button>
@@ -848,6 +876,20 @@
     let editingLoanId = null;
     let selectedEmiForModal = null;
     let pendingDeleteLoanId = null;
+
+    function shareCashTrackApp() {
+      const shareUrl = window.location.href;
+      const shareText = "CashTrack — Apna daily hisab-kitab, expense, khata aur loan EMI ek hi jagah record karein aur live calculation dekhein! Try it now:";
+      if (navigator.share) {
+        navigator.share({
+          title: "CashTrack",
+          text: shareText,
+          url: shareUrl
+        }).catch(() => {});
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`, "_blank");
+      }
+    }
 
     function postGas(payload) {
       return fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(res => res.json());
@@ -1622,6 +1664,7 @@
       accounts.forEach(acc => {
         const totals = calcAccountTotals(acc.id);
         const meta = getAccountBalanceMeta(acc.id, totals.net, totals.pos, totals.neg);
+        const dashLabel = meta.label === "Net Dues" ? "Net Payable" : meta.label;
         const safeNameAttr = String(acc.name || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         html += `
           <div class="dash-acc-card" onclick="openAccountDashboard('${acc.id}', '${safeNameAttr}')">
@@ -1630,7 +1673,7 @@
               <div class="dash-acc-sub">Paid / Due Khata</div>
             </div>
             <div class="dash-acc-right">
-              <div class="dash-acc-bal-label">${meta.label}</div>
+              <div class="dash-acc-bal-label">${dashLabel}</div>
               <div class="dash-acc-bal ${meta.cls}">${meta.text}</div>
               <button type="button" class="del-btn" style="margin-top:6px;" onclick="event.stopPropagation(); openDeletePinModal('account', '${acc.id}', 'Enter your 4-digit PIN to delete &quot;${safeNameAttr}&quot;.')">Delete</button>
             </div>
