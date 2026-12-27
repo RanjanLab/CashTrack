@@ -880,15 +880,26 @@
 
     function shareCashTrackApp() {
       const shareUrl = window.location.href;
-      const shareText = "CashTrack — Apna daily hisab-kitab, expense, khata aur loan EMI ek hi jagah record karein aur live calculation dekhein! Try it now:";
+      const shareText = [
+        "*CashTrack — Smart Hisab-Kitab App* 📒",
+        "",
+        "Ab apna sara hisab rakhein ek hi jagah, bilkul aasani se:",
+        "",
+        "✅ Daily Earning & Expense",
+        "✅ Udhar / Khata Record",
+        "✅ Loan & EMI Tracker",
+        "✅ 100% Safe & Auto Backup",
+        "",
+        "Abhi free me use karein 👇"
+      ].join("\n");
       if (navigator.share) {
         navigator.share({
           title: "CashTrack",
-          text: shareText,
+          text: shareText + "\n",
           url: shareUrl
         }).catch(() => {});
       } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`, "_blank");
+        window.open(`https://wa.me/?text=${encodeURIComponent(shareText + "\n" + shareUrl)}`, "_blank");
       }
     }
 
