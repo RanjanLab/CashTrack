@@ -107,9 +107,18 @@
     .header-brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand { font-size: 21px; font-weight: 900; letter-spacing: 0.2px; color: var(--text); line-height: 1.1; }
     .brand-sub { font-size: 12px; font-weight: 800; color: var(--muted); display: block; margin-top: 1px; }
-    .header-actions { display: flex; gap: 7px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .h-btn { background: #ffffff; border: 1.5px solid var(--border); color: var(--text); padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 900; cursor: pointer; }
     .h-btn.blue { background: var(--action-blue); color: #fff; border-color: var(--action-blue); }
+
+    /* HEADER ICON BUTTONS (REFRESH & RED LOGOUT) */
+    .h-icon-btn { width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.15s, transform 0.12s; flex-shrink: 0; }
+    .h-icon-btn:active { transform: scale(0.95); }
+    .h-icon-btn.sync { background: #eff6ff; border: 1.5px solid #93c5fd; color: var(--action-blue); }
+    .h-icon-btn.sync:active { background: #dbeafe; }
+    .h-icon-btn.sync.spinning svg { animation: spin 0.75s linear infinite; }
+    .h-icon-btn.logout { background: #fee2e2; border: 1.5px solid #fca5a5; color: #dc2626; }
+    .h-icon-btn.logout:active { background: #fecaca; }
 
     /* FRESH FULL-PAGE STICKY TOPBAR (FOR ACCOUNT / EMI PAGES) */
     .page-topbar { position: sticky; top: 0; z-index: 55; background: #ffffff; border-bottom: 1.5px solid var(--border-soft); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
@@ -133,7 +142,9 @@
 
     /* HOME DASHBOARD */
     .dash-head { display: flex; align-items: center; justify-content: space-between; margin: 2px 2px 13px; gap: 8px; }
-    .dash-title { font-size: 19px; font-weight: 900; color: var(--text); }
+    .dash-title { font-size: 19px; font-weight: 900; color: var(--text); line-height: 1.2; }
+    .dash-add-btn { background: var(--action-blue); color: #fff; border: none; padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 900; line-height: 1.2; cursor: pointer; }
+    .dash-add-btn:active { background: var(--action-blue-dark); }
     .dash-acc-grid { display: flex; flex-direction: column; gap: 12px; }
     .dash-acc-card { background: var(--card); border: 1.5px solid var(--border-soft); border-radius: 15px; padding: 17px 16px; box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; transition: border-color 0.15s; }
     .dash-acc-card:active { border-color: var(--action-blue); background: #f8fafc; }
@@ -202,6 +213,7 @@
     /* MODALS */
     .modal-overlay { position: fixed; left: 0; right: 0; top: var(--vv-top); height: var(--vh-height); background: rgba(15, 23, 42, 0.45); z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; -webkit-overflow-scrolling: touch; }
     .modal-overlay.show { display: flex; }
+    .modal-overlay.center-modal { align-items: center; }
     .modal-box { background: #fff; width: 100%; max-width: 460px; border-radius: 15px; padding: 14px 16px; margin-top: 4px; border: 1.5px solid var(--border-soft); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2); }
     .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border-soft); }
     .modal-title { font-size: 19px; font-weight: 900; color: var(--text); }
@@ -220,6 +232,18 @@
     .save-btn.neutral { background: #e2e8f0; color: var(--text); }
     .save-btn:disabled { opacity: 0.65; }
     .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 14px; font-weight: 800; z-index: 200; display: none; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.3); }
+
+    /* PROFESSIONAL ALERT POP-UP WINDOW */
+    .alert-modal-box { max-width: 380px; text-align: center; padding: 20px 18px 18px; border-radius: 18px; margin-top: 0; animation: alertPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes alertPopIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    .alert-icon-wrap { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; }
+    .alert-icon-wrap.info { background: #eff6ff; color: var(--action-blue); border: 2px solid #bfdbfe; }
+    .alert-icon-wrap.danger { background: #fee2e2; color: #dc2626; border: 2px solid #fca5a5; }
+    .alert-icon-wrap.success { background: #dcfce7; color: var(--green); border: 2px solid #86efac; }
+    .alert-title { font-size: 20px; font-weight: 900; color: var(--text); margin-bottom: 6px; }
+    .alert-message { font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.45; margin-bottom: 16px; }
+    .alert-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .alert-btn-row.single { grid-template-columns: 1fr; }
 
     /* ================== MERGED MY EMI STYLES ================== */
     .emi-summary-card { background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%); color: #ffffff; padding: 18px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(30, 58, 138, 0.22); border: 1.5px solid #1e40af; }
@@ -312,7 +336,7 @@
       <div class="auth-step active" id="stepMobile">
         <div class="form-group">
           <label for="authMobile">Mobile Number</label>
-          <input type="tel" id="authMobile" class="form-control" placeholder="e.g. 9876543210" maxlength="10" inputmode="numeric" autocomplete="tel-national" />
+          <input type="tel" id="authMobile" class="form-control" placeholder="Enter 10-digit mobile number" maxlength="10" inputmode="numeric" autocomplete="tel-national" />
         </div>
         <div class="verify-box" id="verifyBox">
           <div class="spinner"></div>
@@ -440,8 +464,12 @@
         <div><div class="brand">CashTrack</div><span class="brand-sub" id="headerUser">User</span></div>
       </div>
       <div class="header-actions">
-        <button class="h-btn" onclick="loadData(true, false)">Sync</button>
-        <button class="h-btn" onclick="logout()">Logout</button>
+        <button type="button" class="h-icon-btn sync" id="syncBtn" onclick="loadData(true, false)" aria-label="Sync Data" title="Sync">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+        <button type="button" class="h-icon-btn logout" onclick="logout()" aria-label="Logout" title="Logout">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
       </div>
     </header>
 
@@ -450,7 +478,7 @@
       <main class="container">
         <div class="dash-head">
           <span class="dash-title">Accounts</span>
-          <button type="button" class="h-btn blue" onclick="openAddAccountModal()">+ Add New Account</button>
+          <button type="button" class="dash-add-btn" onclick="openAddAccountModal()">+ Add New</button>
         </div>
         <div class="dash-acc-grid" id="dashboardAccountsList"></div>
       </main>
@@ -551,7 +579,7 @@
       <form onsubmit="createAccount(event)">
         <div class="form-group">
           <label for="newAccountName">Account Name</label>
-          <input type="text" id="newAccountName" class="form-control" placeholder="e.g. Dudh Wala, Machhali Wala..." maxlength="40" required />
+          <input type="text" id="newAccountName" class="form-control" placeholder="Enter account or person name" maxlength="40" required />
         </div>
         <button type="submit" class="save-btn" id="addAccBtn">+ Create Account</button>
       </form>
@@ -589,7 +617,7 @@
       <div class="modal-head"><div class="modal-title earning" id="modalTitle">Add Earning</div><button class="close-btn" onclick="closeModal()">x</button></div>
       <form id="entryForm" onsubmit="saveEntry(event)">
         <div class="form-grid">
-          <div class="form-group"><label for="entryAmount">Amount (₹)</label><input type="number" id="entryAmount" class="form-control amt-input" placeholder="0" step="any" min="1" required inputmode="decimal" /></div>
+          <div class="form-group"><label for="entryAmount">Amount (₹)</label><input type="number" id="entryAmount" class="form-control amt-input" placeholder="Enter amount" step="any" min="1" required inputmode="decimal" /></div>
           <div class="form-group"><label for="entryDate">Date</label><input type="date" id="entryDate" class="form-control" required /></div>
         </div>
         <div class="form-group"><label for="entryCategory">Category</label><select id="entryCategory" class="form-control" required></select></div>
@@ -606,16 +634,16 @@
       <form onsubmit="saveLoanToSheet(event)">
         <div class="form-group">
           <label for="emiCompanyName">Loan Company Name</label>
-          <input type="text" id="emiCompanyName" class="form-control" placeholder="e.g. Bajaj Finance" maxlength="50" required />
+          <input type="text" id="emiCompanyName" class="form-control" placeholder="Enter loan company or lender name" maxlength="50" required />
         </div>
         <div class="form-grid">
           <div class="form-group">
             <label for="emiAmountInput">EMI Amount (₹)</label>
-            <input type="number" id="emiAmountInput" class="form-control amt-input" placeholder="5000" step="any" min="1" required inputmode="decimal" />
+            <input type="number" id="emiAmountInput" class="form-control amt-input" placeholder="Enter EMI amount" step="any" min="1" required inputmode="decimal" />
           </div>
           <div class="form-group">
             <label for="emiTotalInput">Total EMIs</label>
-            <input type="number" id="emiTotalInput" class="form-control" placeholder="12" min="1" required inputmode="numeric" />
+            <input type="number" id="emiTotalInput" class="form-control" placeholder="Enter total EMIs" min="1" required inputmode="numeric" />
           </div>
         </div>
         <div class="form-grid">
@@ -661,6 +689,19 @@
     </div>
   </div>
 
+  <!-- PROFESSIONAL CUSTOM ALERT / CONFIRM POP-UP WINDOW -->
+  <div class="modal-overlay center-modal" id="customAlertModal" onclick="if(event.target === this) closeCustomAlert()">
+    <div class="modal-box alert-modal-box">
+      <div class="alert-icon-wrap info" id="alertIconWrap"></div>
+      <div class="alert-title" id="alertModalTitle">Alert</div>
+      <p class="alert-message" id="alertModalMsg">Message</p>
+      <div class="alert-btn-row" id="alertBtnRow">
+        <button type="button" class="save-btn neutral" id="alertCancelBtn" onclick="closeCustomAlert()">Cancel</button>
+        <button type="button" class="save-btn" id="alertConfirmBtn" onclick="handleCustomAlertConfirm()">OK</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -682,6 +723,7 @@
     let deferredInstallPrompt = null, autoRefreshTimer = null, isSilentSyncing = false, lastDataSignature = "", hasInitialDataLoaded = false, manifestBlobUrl = "", swBlobUrl = "", installPopupTimer = null;
     const pendingServerSaves = new Map();
     const pinVisibleState = { login: false, set: false, confirm: false, deletePin: false };
+    let customAlertCallback = null;
 
     // EMI State
     let loans = [];
@@ -714,7 +756,8 @@
         || document.getElementById("entryModal").classList.contains("show")
         || document.getElementById("emiFormModal").classList.contains("show")
         || document.getElementById("emiStatusModal").classList.contains("show")
-        || document.getElementById("emiConfirmModal").classList.contains("show");
+        || document.getElementById("emiConfirmModal").classList.contains("show")
+        || document.getElementById("customAlertModal").classList.contains("show");
     }
     function startAutoRefresh() { stopAutoRefresh(); autoRefreshTimer = setInterval(() => { if (!currentUser || document.hidden || isSubmitting || isSilentSyncing || isAnyModalOpen() || pendingServerSaves.size > 0) return; loadData(false, true); }, AUTO_REFRESH_MS); }
     function stopAutoRefresh() { if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; } }
@@ -724,6 +767,58 @@
         suppressNextPopState = true;
         window.history.back();
       }
+    }
+
+    /* PROFESSIONAL CUSTOM ALERT / CONFIRM POP-UP */
+    function showAlertModal({ title = "Alert", message = "", type = "info", confirmText = "OK", cancelText = "", onConfirm = null }) {
+      const modal = document.getElementById("customAlertModal");
+      const iconWrap = document.getElementById("alertIconWrap");
+      const titleEl = document.getElementById("alertModalTitle");
+      const msgEl = document.getElementById("alertModalMsg");
+      const btnRow = document.getElementById("alertBtnRow");
+      const cancelBtn = document.getElementById("alertCancelBtn");
+      const confirmBtn = document.getElementById("alertConfirmBtn");
+
+      iconWrap.className = `alert-icon-wrap ${type}`;
+      if (type === "danger") {
+        iconWrap.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`;
+        confirmBtn.className = "save-btn expense";
+      } else if (type === "success") {
+        iconWrap.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+        confirmBtn.className = "save-btn earning";
+      } else {
+        iconWrap.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+        confirmBtn.className = "save-btn";
+      }
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      confirmBtn.textContent = confirmText;
+
+      if (cancelText) {
+        cancelBtn.textContent = cancelText;
+        cancelBtn.style.display = "block";
+        btnRow.classList.remove("single");
+      } else {
+        cancelBtn.style.display = "none";
+        btnRow.classList.add("single");
+      }
+
+      customAlertCallback = onConfirm;
+      modal.classList.add("show");
+      pushNavState({ screen: "customAlertModal" });
+    }
+    function closeCustomAlert(syncHistory = true) {
+      const modal = document.getElementById("customAlertModal");
+      const wasOpen = modal.classList.contains("show");
+      modal.classList.remove("show");
+      customAlertCallback = null;
+      if (wasOpen && syncHistory) popModalHistorySafely("customAlertModal");
+    }
+    function handleCustomAlertConfirm() {
+      const cb = customAlertCallback;
+      closeCustomAlert(true);
+      if (typeof cb === "function") cb();
     }
 
     /* LOGO & PWA */
@@ -899,24 +994,24 @@
       if (isAuthBusy) return;
       if (authStep === "stepMobile") {
         const mob = document.getElementById("authMobile").value.replace(/\D/g, "").slice(-10);
-        if (mob.length !== 10) { showToast("Please enter a valid 10-digit mobile number"); return; }
+        if (mob.length !== 10) { showAlertModal({ title: "Invalid Mobile", message: "Please enter a valid 10-digit mobile number.", type: "info" }); return; }
         isAuthBusy = true; tempMobile = mob;
         const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Verifying..."; document.getElementById("verifyBox").classList.add("show");
-        try { const json = await postGas({ action: "checkMobile", mobile: mob }); if (json.status === "ok") { if (json.supportWhatsApp) supportWA = json.supportWhatsApp; if (json.registered) { clearPinGroup("login"); renderAuthStep("stepLoginPin", `${json.name} • +91 ${mob}`); } else { document.getElementById("regName").value = ""; clearPinGroup("set"); clearPinGroup("confirm"); renderAuthStep("stepRegisterName"); } } else { showToast(json.message || "Verification failed"); renderAuthStep("stepMobile", "", false); } } catch (err) { showToast("Network error. Please try again."); renderAuthStep("stepMobile", "", false); } finally { isAuthBusy = false; btn.disabled = false; }
+        try { const json = await postGas({ action: "checkMobile", mobile: mob }); if (json.status === "ok") { if (json.supportWhatsApp) supportWA = json.supportWhatsApp; if (json.registered) { clearPinGroup("login"); renderAuthStep("stepLoginPin", `${json.name} • +91 ${mob}`); } else { document.getElementById("regName").value = ""; clearPinGroup("set"); clearPinGroup("confirm"); renderAuthStep("stepRegisterName"); } } else { showAlertModal({ title: "Verification Failed", message: json.message || "Unable to verify mobile number.", type: "info" }); renderAuthStep("stepMobile", "", false); } } catch (err) { showAlertModal({ title: "Network Error", message: "Please check your internet connection and try again.", type: "info" }); renderAuthStep("stepMobile", "", false); } finally { isAuthBusy = false; btn.disabled = false; }
         return;
       }
       if (authStep === "stepLoginPin") {
-        const pin = getPinValue("login"); if (pin.length !== 6) { showToast("Please enter your 6-digit PIN"); return; }
+        const pin = getPinValue("login"); if (pin.length !== 6) { showAlertModal({ title: "Incomplete PIN", message: "Please enter your 6-digit PIN.", type: "info" }); return; }
         isAuthBusy = true; const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Logging in...";
-        try { const json = await postGas({ action: "login", mobile: tempMobile, pin }); if (json.status === "ok") { currentUser = json.user; localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); showToast("Login successful"); showApp(); } else showToast(json.message || "Incorrect PIN"); } catch (err) { showToast("Network error"); } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = "Login"; }
+        try { const json = await postGas({ action: "login", mobile: tempMobile, pin }); if (json.status === "ok") { currentUser = json.user; localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); showToast("Login successful"); showApp(); } else showAlertModal({ title: "Login Failed", message: json.message || "Incorrect PIN. Please try again.", type: "danger" }); } catch (err) { showAlertModal({ title: "Network Error", message: "Unable to connect. Please try again.", type: "info" }); } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = "Login"; }
         return;
       }
-      if (authStep === "stepRegisterName") { const name = document.getElementById("regName").value.trim(); if (!name) { showToast("Please enter your full name"); return; } tempName = name; renderAuthStep("stepSetPin"); return; }
-      if (authStep === "stepSetPin") { const pin = getPinValue("set"); if (pin.length !== 6) { showToast("Please set a 6-digit PIN"); return; } tempPin = pin; clearPinGroup("confirm"); renderAuthStep("stepConfirmPin"); return; }
+      if (authStep === "stepRegisterName") { const name = document.getElementById("regName").value.trim(); if (!name) { showAlertModal({ title: "Name Required", message: "Please enter your full name to continue.", type: "info" }); return; } tempName = name; renderAuthStep("stepSetPin"); return; }
+      if (authStep === "stepSetPin") { const pin = getPinValue("set"); if (pin.length !== 6) { showAlertModal({ title: "Set 6-Digit PIN", message: "Please enter a 6-digit security PIN.", type: "info" }); return; } tempPin = pin; clearPinGroup("confirm"); renderAuthStep("stepConfirmPin"); return; }
       if (authStep === "stepConfirmPin") {
-        const cPin = getPinValue("confirm"); if (cPin !== tempPin) { showToast("PINs do not match"); return; }
+        const cPin = getPinValue("confirm"); if (cPin !== tempPin) { showAlertModal({ title: "PIN Mismatch", message: "Both PINs do not match. Please re-enter.", type: "danger" }); return; }
         isAuthBusy = true; const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Registering...";
-        try { const json = await postGas({ action: "register", mobile: tempMobile, name: tempName, pin: tempPin }); if (json.status === "ok") { currentUser = json.user; localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); showToast("Account created"); showApp(); } else showToast(json.message || "Registration failed"); } catch (err) { showToast("Network error"); } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = "Register"; }
+        try { const json = await postGas({ action: "register", mobile: tempMobile, name: tempName, pin: tempPin }); if (json.status === "ok") { currentUser = json.user; localStorage.setItem(USER_KEY, JSON.stringify(currentUser)); showToast("Account created"); showApp(); } else showAlertModal({ title: "Registration Failed", message: json.message || "Unable to create account.", type: "danger" }); } catch (err) { showAlertModal({ title: "Network Error", message: "Unable to connect. Please try again.", type: "info" }); } finally { isAuthBusy = false; btn.disabled = false; btn.textContent = "Register"; }
       }
     }
 
@@ -928,6 +1023,7 @@
       }
       isHandlingPopState = true; const state = event.state;
       closeAllEmiMenus();
+      if (document.getElementById("customAlertModal").classList.contains("show")) { closeCustomAlert(false); isHandlingPopState = false; return; }
       if (document.getElementById("installBackdrop").classList.contains("show")) { closeInstallPopup(false); isHandlingPopState = false; return; }
       if (document.getElementById("emiConfirmModal").classList.contains("show")) { closeEmiConfirmModal(false); isHandlingPopState = false; return; }
       if (document.getElementById("emiStatusModal").classList.contains("show")) { closeEmiStatusModal(false); isHandlingPopState = false; return; }
@@ -963,15 +1059,24 @@
     });
 
     function logout() {
-      if (!confirm("Are you sure you want to logout?")) return;
-      stopAutoRefresh(); pendingServerSaves.clear(); localStorage.removeItem(USER_KEY);
-      currentUser = null; allEntries = []; accounts = []; loans = [];
-      lastDataSignature = ""; hasInitialDataLoaded = false;
-      activeAccountId = "MAIN"; activeAccountName = "My Earning & Expense"; currentAppView = "home";
-      document.getElementById("authMobile").value = "";
-      document.getElementById("appScreen").style.display = "none";
-      document.getElementById("authScreen").style.display = "flex";
-      updateDownloadButtonState(); renderAuthStep("stepMobile");
+      showAlertModal({
+        title: "Logout Account",
+        message: "Are you sure you want to logout from CashTrack?",
+        type: "danger",
+        confirmText: "Yes, Logout",
+        cancelText: "Cancel",
+        onConfirm: () => {
+          stopAutoRefresh(); pendingServerSaves.clear(); localStorage.removeItem(USER_KEY);
+          currentUser = null; allEntries = []; accounts = []; loans = [];
+          lastDataSignature = ""; hasInitialDataLoaded = false;
+          activeAccountId = "MAIN"; activeAccountName = "My Earning & Expense"; currentAppView = "home";
+          document.getElementById("authMobile").value = "";
+          document.getElementById("appScreen").style.display = "none";
+          document.getElementById("authScreen").style.display = "flex";
+          updateDownloadButtonState(); renderAuthStep("stepMobile");
+          showToast("Logged out");
+        }
+      });
     }
 
     function hideAllAppViews() {
@@ -1149,8 +1254,8 @@
           closeAccountsModal();
           renderDashboardHome();
           showToast("Account created");
-        } else showToast((json && json.message) || "Error creating account");
-      } catch (err) { showToast("Network error"); }
+        } else showAlertModal({ title: "Error", message: (json && json.message) || "Error creating account.", type: "danger" });
+      } catch (err) { showAlertModal({ title: "Network Error", message: "Unable to create account. Please try again.", type: "info" }); }
       finally { btn.disabled = false; btn.textContent = "+ Create Account"; }
     }
 
@@ -1200,6 +1305,8 @@
     async function loadData(showMsg, silentOnly) {
       if (!currentUser || isSilentSyncing) return;
       isSilentSyncing = true;
+      const syncBtn = document.getElementById("syncBtn");
+      if (showMsg && syncBtn) syncBtn.classList.add("spinning");
       if (!silentOnly && !hasInitialDataLoaded) {
         showHomeSkeleton(); showDetailSkeleton(); showEmiSkeleton();
       }
@@ -1248,7 +1355,10 @@
         }
         if (showMsg) showToast("Network error while fetching sheet");
       }
-      finally { isSilentSyncing = false; }
+      finally {
+        isSilentSyncing = false;
+        if (syncBtn) syncBtn.classList.remove("spinning");
+      }
     }
 
     function saveEntry(e) {
@@ -1561,7 +1671,7 @@
       const cycle = document.getElementById("emiCycleInput").value;
 
       if (!companyName || !emiAmount || emiAmount <= 0 || !totalEmis || totalEmis <= 0 || !startDate) {
-        showToast("Please fill all EMI fields");
+        showAlertModal({ title: "Missing Details", message: "Please fill all EMI fields properly.", type: "info" });
         return;
       }
 
@@ -1591,10 +1701,10 @@
           renderDashboardHome();
           showToast(existing ? "EMI updated" : "EMI added");
         } else {
-          showToast((json && json.message) || "Failed to save EMI");
+          showAlertModal({ title: "Save Failed", message: (json && json.message) || "Failed to save EMI.", type: "danger" });
         }
       } catch (err) {
-        showToast("Network error");
+        showAlertModal({ title: "Network Error", message: "Unable to save EMI. Please try again.", type: "info" });
       } finally {
         btn.disabled = false; btn.textContent = "Save EMI";
       }
