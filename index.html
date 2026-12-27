@@ -387,9 +387,8 @@
         </div>
       </div>
 
-      <!-- STEP 2: LOGIN 4-DIGIT PIN (FRESH FULL PAGE) -->
+      <!-- STEP 2: LOGIN 4-DIGIT PIN (FRESH FULL PAGE - NO NAME/NUMBER FOR SECURITY) -->
       <div class="auth-step" id="stepLoginPin">
-        <div class="auth-meta" id="loginUserMeta">User • +91</div>
         <div class="form-group">
           <label>4-Digit PIN</label>
           <div class="pin-row-wrap">
@@ -418,11 +417,9 @@
         </div>
       </div>
 
-      <!-- STEP 2B: CHANGE PIN (FRESH FULL PAGE) -->
-      <div class="auth-step" id="stepChangePin">
-        <div class="auth-meta" id="changePinMeta">+91</div>
-
-        <!-- WHATSAPP SUPPORT OPTION -->
+      <!-- STEP 2B-1: CURRENT / OLD PIN (FRESH FULL PAGE - ONLY PAGE WITH WHATSAPP SUPPORT CARD, NO NAME/NUMBER) -->
+      <div class="auth-step" id="stepChangeOldPin">
+        <!-- WHATSAPP SUPPORT OPTION (ONLY ON CURRENT / OLD PIN PAGE) -->
         <div class="wa-support-card" onclick="forgotPin()">
           <div class="wa-support-left">
             <div class="wa-icon-badge">
@@ -439,7 +436,7 @@
         <div class="pin-or-divider">OR CHANGE WITH OLD PIN</div>
 
         <div class="form-group">
-          <label>Old PIN (4-Digit)</label>
+          <label>Current / Old PIN (4-Digit)</label>
           <div class="pin-row-wrap">
             <div class="pin-boxes" data-pin-group="oldPin">
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
@@ -452,9 +449,12 @@
             </button>
           </div>
         </div>
+      </div>
 
+      <!-- STEP 2B-2: SET NEW PIN (FRESH FULL PAGE - NO WHATSAPP CARD, NO NAME/NUMBER) -->
+      <div class="auth-step" id="stepChangeNewPin">
         <div class="form-group">
-          <label>New / Current PIN (4-Digit)</label>
+          <label>Set New PIN (4-Digit)</label>
           <div class="pin-row-wrap">
             <div class="pin-boxes" data-pin-group="newPin">
               <input type="password" class="pin-box" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
@@ -467,7 +467,10 @@
             </button>
           </div>
         </div>
+      </div>
 
+      <!-- STEP 2B-3: CONFIRM NEW PIN (FRESH FULL PAGE - NO WHATSAPP CARD, NO NAME/NUMBER) -->
+      <div class="auth-step" id="stepChangeConfirmPin">
         <div class="form-group">
           <label>Confirm PIN (4-Digit)</label>
           <div class="pin-row-wrap">
@@ -830,7 +833,7 @@
     const DUE_CATS = ["Milk / Daily", "Fish", "Chicken", "Shop / Grocery", "Credit / Bill", "Other Due"];
     const AUTO_REFRESH_MS = 12000;
 
-    let currentUser = null, authStep = "stepMobile", tempMobile = "", tempName = "", tempPin = "", loginMetaCache = "", supportWA = "918873903209";
+    let currentUser = null, authStep = "stepMobile", tempMobile = "", tempName = "", tempPin = "", tempOldPin = "", tempNewPin = "", loginMetaCache = "", supportWA = "918873903209";
     let accounts = [], activeAccountId = "MAIN", activeAccountName = "My Earning & Expense", currentAppView = "home";
     let pendingDeleteMode = "", pendingDeleteTargetId = "";
     let allEntries = [], currentType = "Expense", isSubmitting = false, isAuthBusy = false, isHandlingPopState = false, suppressNextPopState = false, backExitArmed = false;
@@ -1141,12 +1144,21 @@
 
     /* AUTH & FRESH FULL-PAGE PIN NAVIGATION */
     function isFullPagePinStep(stepId) {
-      return stepId === "stepLoginPin" || stepId === "stepSetPin" || stepId === "stepConfirmPin" || stepId === "stepChangePin";
+      return stepId === "stepLoginPin"
+        || stepId === "stepSetPin"
+        || stepId === "stepConfirmPin"
+        || stepId === "stepChangeOldPin"
+        || stepId === "stepChangeNewPin"
+        || stepId === "stepChangeConfirmPin";
     }
 
     function goBackAuthStep() {
-      if (authStep === "stepChangePin") {
-        renderAuthStep("stepLoginPin", loginMetaCache || `+91 ${tempMobile}`, false);
+      if (authStep === "stepChangeConfirmPin") {
+        renderAuthStep("stepChangeNewPin", "", false);
+      } else if (authStep === "stepChangeNewPin") {
+        renderAuthStep("stepChangeOldPin", "", false);
+      } else if (authStep === "stepChangeOldPin") {
+        renderAuthStep("stepLoginPin", "", false);
       } else if (authStep === "stepConfirmPin") {
         renderAuthStep("stepSetPin", "", false);
       } else if (authStep === "stepSetPin") {
@@ -1157,10 +1169,12 @@
     }
 
     function openChangePinPage() {
+      tempOldPin = "";
+      tempNewPin = "";
       clearPinGroup("oldPin");
       clearPinGroup("newPin");
       clearPinGroup("confirmNewPin");
-      renderAuthStep("stepChangePin", loginMetaCache || `+91 ${tempMobile}`, true);
+      renderAuthStep("stepChangeOldPin", "", true);
     }
 
     function renderAuthStep(stepId, metaText, pushHistory = true) {
@@ -1201,25 +1215,35 @@
         setTimeout(() => { inp.focus(); keepInputVisible(inp); }, 100);
       } else if (stepId === "stepLoginPin") {
         if (metaText) loginMetaCache = metaText;
-        const resolvedMeta = metaText || loginMetaCache || `+91 ${tempMobile}`;
         if (wrongCard) wrongCard.classList.remove("show");
         setPinGroupError("login", false);
         pinPageTitle.textContent = "Enter 4-Digit PIN";
         pinPageSub.textContent = "Enter your 4-digit security PIN to sign in";
-        document.getElementById("loginUserMeta").textContent = resolvedMeta;
         btn.textContent = "Login";
-        if (pushHistory) pushNavState({ screen: "auth", step: "stepLoginPin", meta: resolvedMeta });
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepLoginPin" });
         const firstBox = getPinBoxes("login")[0];
         if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100);
-      } else if (stepId === "stepChangePin") {
-        const resolvedMeta = metaText || loginMetaCache || `+91 ${tempMobile}`;
-        pinPageTitle.textContent = "Change PIN";
-        pinPageSub.textContent = "Use WhatsApp Support or change with Old PIN";
-        document.getElementById("changePinMeta").textContent = resolvedMeta;
+      } else if (stepId === "stepChangeOldPin") {
+        pinPageTitle.textContent = "Current / Old PIN";
+        pinPageSub.textContent = "Use WhatsApp Support or enter your Old PIN";
+        btn.textContent = "Next";
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepChangeOldPin" });
+        const firstBox = getPinBoxes("oldPin")[0];
+        if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100);
+      } else if (stepId === "stepChangeNewPin") {
+        pinPageTitle.textContent = "Set New PIN";
+        pinPageSub.textContent = "Create a new 4-digit security PIN";
+        btn.textContent = "Next";
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepChangeNewPin" });
+        const firstBox = getPinBoxes("newPin")[0];
+        if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100);
+      } else if (stepId === "stepChangeConfirmPin") {
+        pinPageTitle.textContent = "Confirm PIN";
+        pinPageSub.textContent = "Re-enter the same new 4-digit PIN";
         btn.textContent = "Update PIN";
         btn.classList.add("register");
-        if (pushHistory) pushNavState({ screen: "auth", step: "stepChangePin", meta: resolvedMeta });
-        const firstBox = getPinBoxes("oldPin")[0];
+        if (pushHistory) pushNavState({ screen: "auth", step: "stepChangeConfirmPin" });
+        const firstBox = getPinBoxes("confirmNewPin")[0];
         if (firstBox) setTimeout(() => { firstBox.focus(); keepInputVisible(firstBox); }, 100);
       } else if (stepId === "stepRegisterName") {
         heading.textContent = "Your Name";
@@ -1317,26 +1341,63 @@
         return;
       }
 
-      if (authStep === "stepChangePin") {
+      if (authStep === "stepChangeOldPin") {
         const oldPin = getPinValue("oldPin");
+        if (oldPin.length !== 4) {
+          showAlertModal({ title: "Old PIN Required", message: "Please enter your 4-digit Current / Old PIN.", type: "info" });
+          return;
+        }
+        tempOldPin = oldPin;
+        clearPinGroup("newPin");
+        renderAuthStep("stepChangeNewPin", "");
+        return;
+      }
+
+      if (authStep === "stepChangeNewPin") {
         const newPin = getPinValue("newPin");
+        if (newPin.length !== 4) {
+          showAlertModal({ title: "New PIN Required", message: "Please enter a 4-digit New PIN.", type: "info" });
+          return;
+        }
+        tempNewPin = newPin;
+        clearPinGroup("confirmNewPin");
+        renderAuthStep("stepChangeConfirmPin", "");
+        return;
+      }
+
+      if (authStep === "stepChangeConfirmPin") {
         const confirmNewPin = getPinValue("confirmNewPin");
-        if (oldPin.length !== 4) { showAlertModal({ title: "Old PIN Required", message: "Please enter your 4-digit Old PIN.", type: "info" }); return; }
-        if (newPin.length !== 4) { showAlertModal({ title: "New PIN Required", message: "Please enter a 4-digit New PIN.", type: "info" }); return; }
-        if (confirmNewPin !== newPin) { showAlertModal({ title: "PIN Mismatch", message: "New PIN and Confirm PIN do not match.", type: "danger" }); return; }
+        if (confirmNewPin.length !== 4) {
+          showAlertModal({ title: "Confirm PIN Required", message: "Please re-enter your 4-digit New PIN.", type: "info" });
+          return;
+        }
+        if (confirmNewPin !== tempNewPin) {
+          showAlertModal({ title: "PIN Mismatch", message: "New PIN and Confirm PIN do not match.", type: "danger" });
+          return;
+        }
         isAuthBusy = true;
         const btn = document.getElementById("authActionBtn"); btn.disabled = true; btn.textContent = "Updating PIN...";
         try {
-          const json = await postGas({ action: "changePin", mobile: tempMobile, oldPin, newPin });
+          const json = await postGas({ action: "changePin", mobile: tempMobile, oldPin: tempOldPin, newPin: tempNewPin });
           if (json.status === "ok") {
+            tempOldPin = "";
+            tempNewPin = "";
             clearPinGroup("oldPin");
             clearPinGroup("newPin");
             clearPinGroup("confirmNewPin");
             clearPinGroup("login");
             showToast("PIN changed successfully");
-            renderAuthStep("stepLoginPin", loginMetaCache || `+91 ${tempMobile}`, false);
+            renderAuthStep("stepLoginPin", "", false);
           } else {
-            showAlertModal({ title: "Change PIN Failed", message: json.message || "Old PIN is incorrect.", type: "danger" });
+            showAlertModal({
+              title: "Change PIN Failed",
+              message: json.message || "Old PIN is incorrect.",
+              type: "danger",
+              onConfirm: () => {
+                clearPinGroup("oldPin");
+                renderAuthStep("stepChangeOldPin", "", false);
+              }
+            });
           }
         } catch (err) {
           showAlertModal({ title: "Network Error", message: "Unable to update PIN. Please try again.", type: "info" });
